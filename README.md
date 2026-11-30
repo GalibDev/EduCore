@@ -4,6 +4,42 @@ Java Swing দিয়ে তৈরি একটি স্কুল ম্যা�
 
 অ্যাপে দুটি role রয়েছে: **Administrator** ও **Teacher**। ছয়টি দেওয়া mockup অনুসারে navy sidebar, teal button, হালকা banner ও টেবিল তৈরি করা হয়েছে। আলাদা proposal file পাওয়া যায়নি; লিখিত চাহিদা ও ছয়টি ছবির ভিত্তিতে কাজ করা হয়েছে।
 
+## Setup.exe দিয়ে অন্য PC-তে install করা
+
+1. `EduCore-Setup-1.1.0.exe` নামিয়ে double-click করুন। Installer-এর নির্দেশনা অনুসরণ করে install করুন। এটি Windows x64-এর জন্য; Java বা Maven আলাদা install করতে হবে না।
+2. Desktop বা Start Menu থেকে **EduCore** খুলুন।
+3. প্রথমবার **Database Setup** খুলবে। স্কুলের MySQL server IP/hostname, port, database name, database username ও database password দিন। এগুলো application-এর admin/teacher login থেকে আলাদা।
+4. **Test Connection** চাপুন। সফল হলে **Save & Continue** চাপুন এবং নিজের admin/teacher account দিয়ে login করুন।
+5. অন্য প্রতিটি PC-তেও একই server ও database-এর তথ্য দিন। সবার তথ্য একই কেন্দ্রীয় database-এ থাকবে। সাধারণ client PC-তে MySQL install করতে হবে না।
+
+Connection settings বদলাতে Login screen-এর **Database Settings** ব্যবহার করুন। Installed app-এর settings `%APPDATA%\EduCore\database.properties`-এ প্রতি Windows user-এর জন্য আলাদাভাবে থাকে; upgrade/uninstall-এ settings বা server-এর school data মুছে যায় না। এই file-এ database password থাকে, তাই এটি share করবেন না। Command-line `-Dschool.config` দিলে সেই explicit path প্রাধান্য পায়। Source/পুরোনো portable launch-এর ক্ষেত্রে বিদ্যমান `config/database.properties` আগে ব্যবহার হয়; installed EXE সেটি নিজে থেকে নেয় না।
+
+Default connection security **Encrypted (required)**। Server-এর certificate যাচাই করার সঠিক trust configuration থাকলে **Verify server identity** ব্যবহার করা যায়। **Local demo (no encryption)** শুধু local demo-এর জন্য। সাধারণ remote connection-এ encryption বন্ধ করবেন না।
+
+Installer school server তৈরি করে না। Database administrator-কে নিচের one-time setup করতে হবে। SQL scripts install folder-এর `app/database`-এ এবং বাংলা নির্দেশিকা `app/README.md`-এ থাকে; default install location `%LOCALAPPDATA%\EduCore`।
+
+### কেন্দ্রীয় MySQL server একবার প্রস্তুত করা
+
+- স্কুলের server PC-তে MySQL install করে `database/create-database.sql`, `schema.sql` ও `sample-data.sql` একবার import করুন। আগে থেকে live database থাকলে sample data আবার import করবেন না।
+- Server-এর স্থায়ী LAN IP বা DNS hostname নির্ধারণ করুন। অন্য PC-এর wizard-এ `localhost` দিলে সেই PC-কেই বোঝাবে; কেন্দ্রীয় server-এর IP দিন।
+- `database/central-server-example.sql`-এ subnet ও password নিজের স্কুল অনুযায়ী বদলে administrator হিসেবে চালান। উদাহরণের `192.168.1.%` কেবল example; নিজের client subnet দিন। শুধু `localhost` user তৈরি করলে অন্য PC থেকে login হবে না।
+- MySQL server-কে নির্ধারিত network interface-এ connection নিতে configure করুন। প্রয়োজন হলে firewall-এ শুধু স্কুলের client subnet থেকে MySQL port অনুমোদন করুন। Database সরাসরি public internet-এ উন্মুক্ত করবেন না; অন্য network হলে managed VPN/private network ব্যবহার করুন।
+- Administrator স্কুলের database connection details client PC-গুলোর দায়িত্বপ্রাপ্ত ব্যক্তিকে দেবেন। App user-দের নিজস্ব admin/teacher login থাকবে।
+
+এই repository-এর মূল প্রস্তুত demo server শুধু loopback-এ চলে; এটি স্বয়ংক্রিয়ভাবে অন্য PC-তে network access দেয় না।
+
+### Windows EXE installer আবার তৈরি করা
+
+শুধু build PC-তে JDK 21, Maven ও [WiX Toolset 3.14.1](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm) প্রয়োজন। `JAVA_HOME` সেট করে Maven এবং WiX-এর `candle.exe`/`light.exe` PATH-এ দিন। তারপর:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/package-installer.ps1
+```
+
+WiX PATH-এ না থাকলে `-WixHome C:\tools\wix314` দিন। Script tests চালিয়ে bundled runtime-সহ EXE, Desktop/Start Menu shortcut ও SHA-256 checksum তৈরি করে। Installer current Windows user-এর জন্য install হয়। এটি JDK-এর [jpackage](https://docs.oracle.com/en/java/javase/21/jpackage/packaging-tool-user-guide.pdf) ব্যবহার করে।
+
+App ও installer বর্তমানে digital code-signing certificate দিয়ে signed নয়; Windows publisher-কে verified হিসেবে দেখাবে না।
+
 ## এই কম্পিউটারে সবচেয়ে সহজে চালানোর নিয়ম
 
 মূল প্রস্তুত করা project folder-এ Java runtime, demo MySQL, sample data ও configuration রাখা আছে। PowerShell খুলে চালান:
@@ -130,13 +166,13 @@ mvn clean verify
 ওপরের নির্দেশনা অনুযায়ী MySQL ও `config/database.properties` প্রস্তুত করে চালান:
 
 ```powershell
-java -jar target/school-management-1.0.0.jar
+java -jar target/school-management-1.1.0.jar
 ```
 
 এই JAR-এ FlatLaf, Connector/J ও প্রয়োজনীয় library dependencies থাকে। MySQL server ও external configuration লাগবে। Configuration অন্য জায়গায় রাখলে:
 
 ```powershell
-java -Dschool.config=C:/school/database.properties -jar target/school-management-1.0.0.jar
+java -Dschool.config=C:/school/database.properties -jar target/school-management-1.1.0.jar
 ```
 
 নতুন Windows ZIP বানানোর আগে চলমান অ্যাপ বন্ধ করুন; Windows চলমান JAR lock করে রাখতে পারে। এরপর:
@@ -165,7 +201,7 @@ scripts/              packaging ও local demo launcher
 
 ## পরীক্ষা ও যাচাই
 
-`mvn verify` H2-এর MySQL compatibility mode-এ ১০টি integration test চালায়। Login, hashing, SQL injection input, record save/edit/reopen/delete/search, required fields, duplicate ID/roll, teacher account/reset, assignment, attendance save/update/duplicate/summary, future date, marks range, transaction rollback, result এবং role permissions পরীক্ষা করা হয়। একই ১০টি test MySQL 8.4.13-এও পাস করেছে। বিস্তারিত `VERIFICATION.md`-এ আছে।
+`mvn verify` H2-এর MySQL compatibility mode-এ ১৬টি integration test চালায়। Login, hashing, SQL injection input, record save/edit/reopen/delete/search, required fields, duplicate ID/roll, teacher account/reset, assignment, attendance save/update/duplicate/summary, future date, marks range, transaction rollback, result এবং role permissions পরীক্ষা করা হয়। একই ১৬টি test MySQL 8.4.13-এও পাস করেছে। বিস্তারিত `VERIFICATION.md`-এ আছে।
 
 আলাদা **শুধু পরীক্ষার disposable MySQL database**-এও test চালানো যায়। প্রতিটি test-এর আগে এর school tables মুছে আবার তৈরি হয়। বাস্তব data থাকা database-এর URL এখানে ব্যবহার করবেন না।
 

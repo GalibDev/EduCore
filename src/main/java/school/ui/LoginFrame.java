@@ -118,6 +118,8 @@ public final class LoginFrame extends JFrame {
                   });
             });
     fields.add(sign);
+    fields.add(
+        button("Database Settings", () -> new DatabaseSetupDialog(this, null).setVisible(true)));
     JButton help = new JButton("Need help signing in?");
     help.addActionListener(
         e ->
@@ -125,7 +127,7 @@ public final class LoginFrame extends JFrame {
                 this,
                 "Ask your administrator to reset your teacher password.\n"
                     + "For the demonstration accounts, see README.md.\n"
-                    + "Database settings: config/database.properties."));
+                    + "Use Database Settings to connect to your school's MySQL server."));
     fields.add(help);
     form.add(fields);
     content.add(form);

@@ -14,6 +14,7 @@ import school.service.*;
 /** Runs unchanged on a disposable MySQL database when -Dtest.db.url is supplied. */
 public class WorkflowTest {
   private SchoolDao dao;
+  private Database database;
   private SchoolService admin, teacher, other;
 
   @BeforeEach
@@ -30,6 +31,7 @@ public class WorkflowTest {
             System.getProperty("test.db.user", "sa"),
             System.getProperty("test.db.password", ""));
     dao = new SchoolDao(db);
+    database = db;
     try (var c = db.open();
         var s = c.createStatement()) {
       for (String table :
@@ -77,6 +79,18 @@ public class WorkflowTest {
             "01700000000",
             "admission_date",
             "2026-01-01"));
+  }
+
+  @Test
+  void connectionSetupChecksSchemaWithoutWritingSchoolData() throws Exception {
+    database.verifySchoolSchema();
+    assertEquals(8, admin.records("students", "").size());
+    try (var connection = database.open();
+        var statement = connection.createStatement()) {
+      statement.execute("DROP TABLE marks");
+    }
+    assertThrows(java.sql.SQLException.class, database::verifySchoolSchema);
+    assertEquals(8, admin.records("students", "").size());
   }
 
   @Test

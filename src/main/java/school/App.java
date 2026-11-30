@@ -2,7 +2,10 @@ package school;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.*;
+import java.nio.file.Files;
 import javax.swing.*;
+import school.database.Configuration;
+import school.ui.DatabaseSetupDialog;
 import school.ui.LoginFrame;
 
 public final class App {
@@ -12,6 +15,11 @@ public final class App {
     UIManager.put("Component.arc", 12);
     UIManager.put("Button.arc", 12);
     UIManager.put("TextComponent.arc", 10);
-    SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
+    SwingUtilities.invokeLater(
+        () -> {
+          if (Files.isRegularFile(Configuration.path())) new LoginFrame().setVisible(true);
+          else
+            new DatabaseSetupDialog(null, () -> new LoginFrame().setVisible(true)).setVisible(true);
+        });
   }
 }

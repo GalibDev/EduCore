@@ -15,15 +15,12 @@ public final class Database {
   }
 
   public static Database configured() throws IOException {
-    Path path = Path.of(System.getProperty("school.config", "config/database.properties"));
-    Properties p = new Properties();
+    Path path = Configuration.path();
     if (!Files.exists(path))
       throw new IOException(
-          "Database configuration missing. Copy config/database.properties.example to"
-              + " config/database.properties and edit it.");
-    try (InputStream in = Files.newInputStream(path)) {
-      p.load(in);
-    }
+          "Database configuration missing. Open Database Settings to connect to your school"
+              + " server.");
+    Properties p = Configuration.read(path);
     String url = p.getProperty("db.url", "");
     if (!url.startsWith("jdbc:mysql://")) throw new IOException("db.url must be a MySQL JDBC URL.");
     return new Database(url, p.getProperty("db.user", ""), p.getProperty("db.password", ""));
@@ -31,5 +28,38 @@ public final class Database {
 
   public Connection open() throws SQLException {
     return DriverManager.getConnection(url, user, password);
+  }
+
+  public static Database from(DatabaseSettings settings) {
+    return new Database(settings.url(), settings.username(), settings.password());
+  }
+
+  /** Verify both credentials and the deployed schema without changing the shared database. */
+  public void verifySchoolSchema() throws SQLException {
+    try (Connection connection = open()) {
+      for (String table :
+          new String[] {
+            "classes",
+            "sections",
+            "subjects",
+            "teachers",
+            "students",
+            "assignments",
+            "exams",
+            "attendance",
+            "marks"
+          }) {
+        try (PreparedStatement statement =
+            connection.prepareStatement("SELECT id FROM " + table + " WHERE 1=0")) {
+          statement.executeQuery().close();
+        }
+      }
+      try (PreparedStatement statement =
+          connection.prepareStatement(
+              "SELECT id,username,password_hash,display_name,role,teacher_id FROM users WHERE"
+                  + " 1=0")) {
+        statement.executeQuery().close();
+      }
+    }
   }
 }
