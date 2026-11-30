@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/school_management?connectTimeout=5000&socketTimeout=15000
+db.user=school_app
+db.password=ChangeThisDatabasePassword!

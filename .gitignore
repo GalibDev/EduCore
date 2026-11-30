@@ -1,0 +1,5 @@
+.tools/
+target/
+config/database.properties
+*.log
+dist/
