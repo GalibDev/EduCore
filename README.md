@@ -268,3 +268,7 @@ Attendance, marks বা অন্য record-এ ব্যবহৃত record de
 | Result Incomplete | সব assigned subject-এর marks সংশ্লিষ্ট teacher account দিয়ে লিখুন। |
 | Java not recognized | ZIP-এর bundled runtime ব্যবহার করুন, অথবা standalone JAR-এর জন্য Java 17+ install করুন। |
 | Local demo tools are absent | GitHub clone-এ `.tools` নেই; Windows package ও MySQL setup অনুসরণ করুন। |
+
+## ছোট ব্যবহার নির্দেশিকা
+
+- [Windows-এ install](docs/01-install.md)
