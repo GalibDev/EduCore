@@ -272,3 +272,4 @@ Attendance, marks বা অন্য record-এ ব্যবহৃত record de
 ## ছোট ব্যবহার নির্দেশিকা
 
 - [Windows-এ install](docs/01-install.md)
+- [XAMPP দিয়ে local database](docs/02-xampp.md)
