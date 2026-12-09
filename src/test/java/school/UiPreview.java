@@ -15,13 +15,27 @@ public final class UiPreview {
     UIManager.put("Component.arc", 12);
     UIManager.put("Button.arc", 12);
     SchoolDao dao = new SchoolDao(Database.configured());
-    boolean teacher = args.length > 0 && args[0].equals("teacher");
-    var user =
-        SchoolService.login(
-            dao,
-            teacher ? "teacher" : "admin",
-            (teacher ? "Teacher@123" : "Admin@123").toCharArray(),
-            teacher ? "TEACHER" : "ADMIN");
-    SwingUtilities.invokeLater(() -> new MainFrame(new SchoolService(dao, user)).setVisible(true));
+    String role = args.length == 0 ? "ADMIN" : args[0].toUpperCase(java.util.Locale.ROOT);
+    String username =
+        switch (role) {
+          case "STUDENT" -> "student";
+          case "PARENT" -> "parent";
+          case "TEACHER" -> "teacher";
+          default -> "admin";
+        };
+    String password =
+        switch (role) {
+          case "STUDENT" -> "Student@123";
+          case "PARENT" -> "Parent@123";
+          case "TEACHER" -> "Teacher@123";
+          default -> "Admin@123";
+        };
+    var user = SchoolService.login(dao, username, password.toCharArray(), role);
+    SwingUtilities.invokeLater(
+        () -> {
+          var service = new SchoolService(dao, user);
+          if (user.portal()) new school.ui.FamilyPortalFrame(service).setVisible(true);
+          else new MainFrame(service).setVisible(true);
+        });
   }
 }

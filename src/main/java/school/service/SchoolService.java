@@ -25,6 +25,10 @@ public final class SchoolService {
   public static User login(SchoolDao dao, String username, char[] password, String role)
       throws Exception {
     try {
+      if (Set.of("STUDENT", "PARENT").contains(role))
+        return PortalService.login(dao, username, password, role);
+      if (!Set.of("ADMIN", "TEACHER").contains(role))
+        throw new IllegalArgumentException("Select a valid role.");
       var rows =
           dao.query("SELECT * FROM users WHERE username=? AND role=?", username.trim(), role);
       if (rows.isEmpty()
@@ -52,12 +56,12 @@ public final class SchoolService {
   }
 
   private void teacher() {
-    if (user == null || user.admin() || user.teacherId() == null)
+    if (user == null || !user.teacher() || user.teacherId() == null)
       throw new SecurityException("Only an assigned teacher can record attendance or marks.");
   }
 
   private void access(Connection c, long section, Long subject) throws Exception {
-    if (user == null) throw new SecurityException("Sign in first.");
+    staff();
     if (user.admin()) return;
     String sql =
         "SELECT id FROM assignments WHERE teacher_id=? AND section_id=?"
@@ -71,6 +75,7 @@ public final class SchoolService {
   }
 
   public List<Choice> choices(String type) throws Exception {
+    staff();
     String sql =
         switch (type) {
           case "sections" ->
@@ -99,6 +104,7 @@ public final class SchoolService {
   }
 
   public List<Choice> subjects(long section) throws Exception {
+    staff();
     if (user.admin()) return choices("subjects");
     return dao
         .query(
@@ -213,6 +219,11 @@ public final class SchoolService {
                 throw new IllegalArgumentException("Enter a valid email address.");
               if (id == null) {
                 String username = required(v, "username"), password = required(v, "password");
+                query(c, "SELECT id FROM users WHERE role='ADMIN' ORDER BY id FOR UPDATE");
+                if (!query(c, "SELECT id FROM portal_accounts WHERE username=?", username)
+                    .isEmpty())
+                  throw new IllegalArgumentException(
+                      "This username is already used by a Student or Parent account.");
                 if (password.length() < 8)
                   throw new IllegalArgumentException(
                       "Password must contain at least 8 characters.");
@@ -473,31 +484,13 @@ public final class SchoolService {
                   section,
                   section,
                   exam);
-          for (var r : rows) {
-            boolean complete = expected > 0 && number(r, "entered") == expected;
-            double percent =
-                expected == 0
-                    ? 0
-                    : ((Number) r.get("total")).doubleValue()
-                        / (expected * ((Number) r.get("maximum_marks")).doubleValue())
-                        * 100;
-            r.put("maximum", expected * ((Number) r.get("maximum_marks")).doubleValue());
-            r.put("percentage", percent);
-            r.put(
-                "result",
-                complete
-                    ? (((Number) r.get("lowest")).doubleValue()
-                            >= ((Number) r.get("pass_marks")).doubleValue()
-                        ? "Pass"
-                        : "Fail")
-                    : "Incomplete");
-            r.put("grade", complete ? Results.grade(percent) : "—");
-          }
+          for (var r : rows) Results.summarize(r, expected);
           return rows;
         });
   }
 
   public List<Map<String, Object>> assignedClasses() throws Exception {
+    staff();
     if (user.admin()) return records("assignments", "");
     return dao.query(
         "SELECT a.id,CONCAT(c.name,' / ',s.name) AS class_section,su.name AS subject FROM"
@@ -508,11 +501,22 @@ public final class SchoolService {
   }
 
   public long[] counts() throws Exception {
+    staff();
     if (!user.admin()) return new long[] {choices("sections").size(), assignedClasses().size(), 0};
     return new long[] {
       number(dao.query("SELECT COUNT(*) AS n FROM students").get(0), "n"),
       number(dao.query("SELECT COUNT(*) AS n FROM teachers").get(0), "n"),
       number(dao.query("SELECT COUNT(*) AS n FROM classes").get(0), "n")
     };
+  }
+
+  private void staff() {
+    if (user == null || (!user.admin() && !user.teacher()))
+      throw new SecurityException(
+          "Only administrators and teachers can access class-wide school records.");
+  }
+
+  public PortalService portal() {
+    return new PortalService(dao, user);
   }
 }

@@ -144,9 +144,10 @@ public final class DatabaseSetupDialog extends JDialog {
             String state = e.getSQLState() == null ? "" : e.getSQLState();
             if (state.startsWith("42"))
               throw new IllegalArgumentException(
-                  "Cannot access the school schema. Ask your administrator to import"
-                      + " database/schema.sql and sample-data.sql once, and grant this user"
-                      + " access.",
+                  "School schema is missing or outdated. For an existing database, run"
+                      + " database/upgrade-1.2.0.sql as database administrator. For an empty"
+                      + " database, import schema.sql and sample-data.sql. Do not reimport sample"
+                      + " data into an existing school.",
                   e);
             if (state.startsWith("28"))
               throw new IllegalArgumentException(

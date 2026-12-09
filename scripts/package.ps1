@@ -6,7 +6,7 @@ if (-not $SkipBuild) {
   if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 }
 New-Item -ItemType Directory -Force dist,dist/config,dist/database | Out-Null
-Copy-Item target/school-management-1.1.0.jar dist/school-management.jar
+Copy-Item target/school-management-1.2.0.jar dist/school-management.jar
 Copy-Item run.cmd,README.md,THIRD-PARTY-NOTICES.md,VERIFICATION.md dist
 Copy-Item config/database.properties.example dist/config
 Copy-Item database/*.sql dist/database

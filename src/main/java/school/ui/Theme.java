@@ -128,13 +128,17 @@ public final class Theme {
       message =
           state.startsWith("23")
               ? "This change conflicts with existing records. Use a unique identifier, roll,"
-                    + " username or assignment. Referenced records cannot be deleted."
-              : state.startsWith("08")
-                  ? "Cannot connect to MySQL. Check the server, database configuration and"
-                        + " credentials."
-                  : "The database could not complete this operation. Check its configuration and"
-                        + " schema. SQL state: "
-                      + state;
+                  + " username or assignment. Referenced records cannot be deleted."
+              : state.startsWith("42")
+                  ? "Database schema is missing or outdated. For an existing school, ask the"
+                      + " database administrator to run database/upgrade-1.2.0.sql. For an empty"
+                      + " database, import schema.sql and sample-data.sql."
+                  : state.startsWith("08")
+                      ? "Cannot connect to MySQL. Check the server, database configuration and"
+                          + " credentials."
+                      : "The database could not complete this operation. Check its configuration"
+                          + " and schema. SQL state: "
+                          + state;
     }
     if (e instanceof java.time.format.DateTimeParseException)
       message = "Enter a valid date in YYYY-MM-DD format.";

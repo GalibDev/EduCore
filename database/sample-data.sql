@@ -25,3 +25,7 @@ INSERT INTO attendance(student_id,attendance_date,present,recorded_by) VALUES
 INSERT INTO marks(student_id,subject_id,exam_id,score,recorded_by) VALUES
  (1,1,1,89,2),(2,1,1,76,2),(3,1,1,92,2),(4,1,1,35,2),(5,1,1,83,2),
  (1,2,1,85,3),(2,2,1,80,3),(3,2,1,88,3),(4,2,1,68,3),(5,2,1,79,3);
+INSERT INTO portal_accounts(id,username,password_hash,display_name,role,student_id,active) VALUES
+ (1,'student','210000:LLguSwiAoXmux8C4KrsxmQ==:T3MmzCc2jTRG4yk/6zsGCynrXTTSB3ZRw6qQvXhwCTQ=','Arafat Rahman','STUDENT',1,TRUE),
+ (2,'parent','210000:ERVstx1DyVMlYkHKo8KFXQ==:F57vsY6WnX4T29O/PBmc346CkACrqW4CSjMB0sDtVTI=','Demo Parent','PARENT',NULL,TRUE);
+INSERT INTO parent_students(account_id,student_id) VALUES(2,1),(2,6);

@@ -23,3 +23,12 @@ See README.md for the full workflow coverage, supported grade rules, setup steps
 - পৃথক physical PC বা VM-এ পরীক্ষা করা হয়নি; একই Windows host-এ আলাদা client configuration ও bundled runtime দিয়ে isolation পরীক্ষা হয়েছে।
 - Final Windows installer স্থানীয়ভাবে silent install করা হয়েছে; MSI log-এ success status 0 পাওয়া গেছে। `%LOCALAPPDATA%/EduCore/EduCore.exe`, bundled runtime, Desktop shortcut ও Start Menu/EduCore shortcut পাওয়া গেছে।
 - Installed directory-র runtime ও JAR দিয়েও InstalledRuntimeSmoke সফল হয়েছে। Installed native EXE-র first-run wizard আলাদাভাবে দৃশ্যত যাচাই করা হয়েছে।
+
+## Student ও Parent portal — সংস্করণ 1.2.0 (৯ ডিসেম্বর ২০২৬)
+
+- ২৬টি automated test H2, MySQL 8.4.13 এবং XAMPP-এর MariaDB 10.11.19—তিনটিতেই পাস করেছে (০ failure/error)। MariaDB পরীক্ষা project-local আলাদা data directory ও port 3308-এ হয়েছে; বিদ্যমান XAMPP school data ব্যবহার বা পরিবর্তন করা হয়নি।
+- নতুন ১০টি portal test-এ সঠিক role/password, student isolation, parent-এর একাধিক সন্তান, unrelated student ID প্রত্যাখ্যান, staff read/write permission নিষেধ, account create/edit/reset, duplicate username/student, link replacement, disable/delete করে active session revoke, rollback এবং একই result calculation যাচাই করা হয়েছে।
+- Existing school data সংরক্ষণ করে upgrade-1.2.0.sql পরপর দুবার চালানো পরীক্ষা করা হয়েছে। Student, staff, attendance ও marks অক্ষুণ্ণ থাকে; নতুন accounts Administrator তৈরি করেন।
+- Student portal-এর attendance ও marks/results, Parent-এর child selector এবং administrator account-management list ও Parent form দৃশ্যত পরীক্ষা করা হয়েছে। Developer preview শুধু seeded disposable database ব্যবহার করেছে; এই launchers production JAR-এ নেই।
+- বর্তমান sample-data.sql-এ Student account student / Student@123 এবং Parent account parent / Parent@123 আছে। Existing database-এর upgrade script demo login তৈরি করে না।
+- EduCore-Setup-1.2.0.exe স্থানীয় Windows host-এ install হয়েছে (exit code 0)। Installed JAR-এর hash build-এর সঙ্গে মিলে এবং আগের per-user connection settings অক্ষুণ্ণ আছে। Installed runtime দিয়ে PortalRuntimeSmoke-এ Student/Parent authentication, child links, attendance, results ও unauthorized access rejection সফল। Installed EXE-র চার-role Login screen-ও দৃশ্যত যাচাই হয়েছে।

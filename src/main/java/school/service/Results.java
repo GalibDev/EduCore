@@ -1,6 +1,24 @@
 package school.service;
 
 public final class Results {
+  public static void summarize(java.util.Map<String, Object> row, int expected) {
+    boolean complete = expected > 0 && ((Number) row.get("entered")).intValue() == expected;
+    double maximum = expected * ((Number) row.get("maximum_marks")).doubleValue();
+    double percentage =
+        maximum == 0 ? 0 : ((Number) row.get("total")).doubleValue() / maximum * 100;
+    row.put("maximum", maximum);
+    row.put("percentage", percentage);
+    row.put(
+        "result",
+        complete
+            ? (((Number) row.get("lowest")).doubleValue()
+                    >= ((Number) row.get("pass_marks")).doubleValue()
+                ? "Pass"
+                : "Fail")
+            : "Incomplete");
+    row.put("grade", complete ? grade(percentage) : "—");
+  }
+
   private Results() {}
 
   public static String grade(double percentage) {

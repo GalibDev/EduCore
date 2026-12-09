@@ -2,14 +2,42 @@
 
 Java Swing দিয়ে তৈরি একটি স্কুল ম্যানেজমেন্ট ডেস্কটপ অ্যাপ্লিকেশন। ডেটা সংরক্ষণে MySQL, সংযোগে JDBC ও MySQL Connector/J এবং build-এর জন্য Maven ব্যবহার করা হয়েছে। কোড `ui`, `model`, `service`, `dao` ও `database` প্যাকেজে আলাদা করা আছে।
 
-অ্যাপে দুটি role রয়েছে: **Administrator** ও **Teacher**। ছয়টি দেওয়া mockup অনুসারে navy sidebar, teal button, হালকা banner ও টেবিল তৈরি করা হয়েছে। আলাদা proposal file পাওয়া যায়নি; লিখিত চাহিদা ও ছয়টি ছবির ভিত্তিতে কাজ করা হয়েছে।
+অ্যাপে চারটি role রয়েছে: **Administrator**, **Teacher**, **Student** ও **Parent**। ছয়টি দেওয়া mockup অনুসারে navy sidebar, teal button, হালকা banner ও টেবিল তৈরি করা হয়েছে। আলাদা proposal file পাওয়া যায়নি; লিখিত চাহিদা ও ছয়টি ছবির ভিত্তিতে কাজ করা হয়েছে।
+
+## নতুন Student ও Parent login — সংস্করণ 1.2.0
+
+Login screen-এ এখন **Administrator / Teacher / Student / Parent** role নির্বাচন করা যায়। Student নিজের profile, date-wise attendance, attendance rate, subject marks ও exam result দেখতে পারবেন। Parent **Select Child** থেকে শুধু নিজের সঙ্গে যুক্ত সন্তান নির্বাচন করে একই তথ্য দেখতে পারবেন। কোনো account অন্য ছাত্রের পুরো class roster বা ব্যক্তিগত record দেখতে বা attendance/marks পরিবর্তন করতে পারবে না।
+
+### আগে থেকে চালু database আপডেট করা
+
+প্রথমে database backup নিন। নতুন `EduCore-Setup-1.2.0.exe` install করুন। পুরোনো database-এ **শুধু** `database/upgrade-1.2.0.sql` একবার database administrator হিসেবে চালাতে হবে। এই script কেবল দুটি নতুন table যোগ করে; আগের student, staff, attendance বা marks বদলায় না। একই script আবার চালালেও existing tables মুছে যায় না।
+
+নতুন EXE install করার পরে EduCore shortcut → **Open file location → app → database** থেকে `upgrade-1.2.0.sql`-এর আসল path নিন। XAMPP Shell বা MySQL client-এ database administrator হিসেবে login করে নিচের command চালান। দ্বিতীয় command-এর example path নিজের install path দিয়ে বদলাতে হবে:
+
+```sql
+USE school_management;
+SOURCE C:/Users/YourName/AppData/Local/EduCore/app/database/upgrade-1.2.0.sql;
+```
+
+পুরোনো database-এ `schema.sql` বা `sample-data.sql` আবার import করবেন না। Upgrade script কোনো demo Student/Parent account তৈরি করে না। নিচের Administrator screen দিয়ে প্রয়োজনীয় accounts তৈরি করুন। নতুন খালি database-এ `schema.sql` ও `sample-data.sql` import করলে চার role-এর demonstration accounts তৈরি হয়; মোট ১২টি table থাকবে। Staff `users` table-এ ৩টি demo account এবং আলাদা `portal_accounts` table-এ ২টি demo account থাকে।
+
+### Administrator কীভাবে account তৈরি করবেন
+
+1. Administrator হিসেবে login করে **Student / Parent Logins** খুলুন। আগে Student Management-এ student record তৈরি থাকতে হবে।
+2. **Add Student Login**-এ username, display name, কমপক্ষে ৮ অক্ষরের password ও নির্দিষ্ট student নির্বাচন করে save করুন। একজন student-এর একটি Student login রাখা যায়।
+3. **Add Parent Login**-এ parent-এর username, নাম, password ও সন্তান নির্বাচন করুন। একাধিক সন্তান দিতে Ctrl চেপে তালিকা থেকে নির্বাচন করুন।
+4. Account নির্বাচন করে **Edit / Reset / Links** থেকে password reset, parent-এর child links পরিবর্তন বা account disable করতে পারবেন। Edit-এ password ফাঁকা রাখলে আগের password থাকবে। Existing account-এর role edit করা যায় না; প্রয়োজনে নতুন সঠিক account তৈরি করুন।
+5. Disabled account নতুন করে login করতে পারবে না। আগে login করা থাকলেও পরের data request-এ access বন্ধ হবে। Child link সরালে parent-এর সেই শিশুর পরের request প্রত্যাখ্যান হবে।
+6. **Delete Account** শুধু login ও child links মুছে; school student records, marks ও attendance মুছে না। তবে linked account থাকা student record সরাসরি delete করা যায় না।
+
+Student ও Parent account administrator তৈরি করবেন; self-registration বা নিজে থেকে অন্য শিশুকে link করার ব্যবস্থা নেই। Username staff ও portal accounts-এর মধ্যে পুনর্ব্যবহার করা যায় না। সব account-এ salted password hash ব্যবহার হয়।
 
 ## Setup.exe দিয়ে অন্য PC-তে install করা
 
-1. `EduCore-Setup-1.1.0.exe` নামিয়ে double-click করুন। Installer-এর নির্দেশনা অনুসরণ করে install করুন। এটি Windows x64-এর জন্য; Java বা Maven আলাদা install করতে হবে না।
+1. `EduCore-Setup-1.2.0.exe` নামিয়ে double-click করুন। Installer-এর নির্দেশনা অনুসরণ করে install করুন। এটি Windows x64-এর জন্য; Java বা Maven আলাদা install করতে হবে না।
 2. Desktop বা Start Menu থেকে **EduCore** খুলুন।
 3. প্রথমবার **Database Setup** খুলবে। স্কুলের MySQL server IP/hostname, port, database name, database username ও database password দিন। এগুলো application-এর admin/teacher login থেকে আলাদা।
-4. **Test Connection** চাপুন। সফল হলে **Save & Continue** চাপুন এবং নিজের admin/teacher account দিয়ে login করুন।
+4. **Test Connection** চাপুন। সফল হলে **Save & Continue** চাপুন এবং নিজের নির্বাচিত role-এর account দিয়ে login করুন।
 5. অন্য প্রতিটি PC-তেও একই server ও database-এর তথ্য দিন। সবার তথ্য একই কেন্দ্রীয় database-এ থাকবে। সাধারণ client PC-তে MySQL install করতে হবে না।
 
 Connection settings বদলাতে Login screen-এর **Database Settings** ব্যবহার করুন। Installed app-এর settings `%APPDATA%\EduCore\database.properties`-এ প্রতি Windows user-এর জন্য আলাদাভাবে থাকে; upgrade/uninstall-এ settings বা server-এর school data মুছে যায় না। এই file-এ database password থাকে, তাই এটি share করবেন না। Command-line `-Dschool.config` দিলে সেই explicit path প্রাধান্য পায়। Source/পুরোনো portable launch-এর ক্ষেত্রে বিদ্যমান `config/database.properties` আগে ব্যবহার হয়; installed EXE সেটি নিজে থেকে নেয় না।
@@ -89,6 +117,8 @@ Login screen-এ সঠিক role নির্বাচন করুন:
 | Administrator | `admin` | `Admin@123` | স্কুলের records পরিচালনা; attendance/results দেখা |
 | Teacher | `teacher` | `Teacher@123` | Class 8/A, 9/A ও 10/A-এর Mathematics |
 | Teacher | `nusrat` | `Teacher@123` | Class 8/A ও 8/B-এর English |
+| Student | `student` | `Student@123` | শুধু Arafat Rahman-এর profile, attendance ও results |
+| Parent | `parent` | `Parent@123` | শুধু Arafat ও Jannatul-এর linked profile, attendance ও results |
 
 এগুলো কাল্পনিক demo account ও student data। বাস্তব ব্যবহারের আগে demo password বদলান।
 
@@ -166,13 +196,13 @@ mvn clean verify
 ওপরের নির্দেশনা অনুযায়ী MySQL ও `config/database.properties` প্রস্তুত করে চালান:
 
 ```powershell
-java -jar target/school-management-1.1.0.jar
+java -jar target/school-management-1.2.0.jar
 ```
 
 এই JAR-এ FlatLaf, Connector/J ও প্রয়োজনীয় library dependencies থাকে। MySQL server ও external configuration লাগবে। Configuration অন্য জায়গায় রাখলে:
 
 ```powershell
-java -Dschool.config=C:/school/database.properties -jar target/school-management-1.1.0.jar
+java -Dschool.config=C:/school/database.properties -jar target/school-management-1.2.0.jar
 ```
 
 নতুন Windows ZIP বানানোর আগে চলমান অ্যাপ বন্ধ করুন; Windows চলমান JAR lock করে রাখতে পারে। এরপর:
@@ -201,7 +231,7 @@ scripts/              packaging ও local demo launcher
 
 ## পরীক্ষা ও যাচাই
 
-`mvn verify` H2-এর MySQL compatibility mode-এ ১৬টি integration test চালায়। Login, hashing, SQL injection input, record save/edit/reopen/delete/search, required fields, duplicate ID/roll, teacher account/reset, assignment, attendance save/update/duplicate/summary, future date, marks range, transaction rollback, result এবং role permissions পরীক্ষা করা হয়। একই ১৬টি test MySQL 8.4.13-এও পাস করেছে। বিস্তারিত `VERIFICATION.md`-এ আছে।
+`mvn verify` H2-এর MySQL compatibility mode-এ ২৬টি integration test চালায়। Login, hashing, SQL injection input, record save/edit/reopen/delete/search, required fields, duplicate ID/roll, teacher account/reset, assignment, attendance save/update/duplicate/summary, future date, marks range, transaction rollback, result এবং role permissions পরীক্ষা করা হয়। একই ২৬টি test MySQL 8.4.13 ও XAMPP MariaDB 10.11.19-এও পাস করেছে। বিস্তারিত `VERIFICATION.md`-এ আছে।
 
 আলাদা **শুধু পরীক্ষার disposable MySQL database**-এও test চালানো যায়। প্রতিটি test-এর আগে এর school tables মুছে আবার তৈরি হয়। বাস্তব data থাকা database-এর URL এখানে ব্যবহার করবেন না।
 
@@ -225,7 +255,7 @@ mvn verify "-Dtest.db.url=jdbc:mysql://localhost:3306/school_test" "-Dtest.db.us
 
 এটি basic application। বর্তমান class membership ব্যবহার করে; পুরোনো enrollment history বা academic-year rollover নেই। Membership/subject assignment বদলালে result roster ও প্রয়োজনীয় subject বদলাবে। Exam চলাকালে assignment স্থির রাখুন।
 
-Attendance, marks বা অন্য record-এ ব্যবহৃত record delete করা যাবে না। অপ্রয়োজনীয় অব্যবহৃত assignment আগে সরান। Mockup-এর photograph-এর বদলে code-drawn school illustration ব্যবহার করা হয়েছে। শুধু চাহিদা অনুযায়ী দুই role রাখা হয়েছে; attendance dropdown এবং teacher assignment আলাদা tab-এ আছে।
+Attendance, marks বা অন্য record-এ ব্যবহৃত record delete করা যাবে না। অপ্রয়োজনীয় অব্যবহৃত assignment আগে সরান। Mockup-এর photograph-এর বদলে code-drawn school illustration ব্যবহার করা হয়েছে। Student ও Parent-এর জন্য read-only portal যোগ হয়েছে; attendance dropdown এবং teacher assignment আলাদা tab-এ আছে।
 
 ## সাধারণ সমস্যা ও সমাধান
 

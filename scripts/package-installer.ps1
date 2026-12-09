@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $projectRoot = (Get-Location).Path
-$version = '1.1.0'
+$version = '1.2.0'
 if (-not $env:JAVA_HOME) { throw 'Set JAVA_HOME to a Windows x64 JDK 21 installation.' }
 $jdk = (Resolve-Path $env:JAVA_HOME).Path
 if (-not (Test-Path "$jdk/bin/jpackage.exe")) { throw 'jpackage.exe was not found in JAVA_HOME.' }

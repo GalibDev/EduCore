@@ -63,14 +63,20 @@ public final class LoginFrame extends JFrame {
     fields.setOpaque(false);
     fields.add(new JLabel("Choose your role and enter your credentials."));
     JToggleButton admin = new JToggleButton("Administrator", true),
-        teacher = new JToggleButton("Teacher");
+        teacher = new JToggleButton("Teacher"),
+        student = new JToggleButton("Student"),
+        parent = new JToggleButton("Parent");
     ButtonGroup roles = new ButtonGroup();
     roles.add(admin);
     roles.add(teacher);
-    JPanel roleRow = panel(new GridLayout(1, 2, 14, 0));
+    roles.add(student);
+    roles.add(parent);
+    JPanel roleRow = panel(new GridLayout(2, 2, 10, 8));
     roleRow.add(admin);
     roleRow.add(teacher);
-    admin.setPreferredSize(new Dimension(200, 55));
+    roleRow.add(student);
+    roleRow.add(parent);
+    admin.setPreferredSize(new Dimension(200, 42));
     fields.add(roleRow);
     JTextField username =
         new JTextField(Preferences.userNodeForPackage(LoginFrame.class).get("username", ""));
@@ -92,7 +98,12 @@ public final class LoginFrame extends JFrame {
             "Sign In",
             () -> {
               String name = username.getText().trim(),
-                  role = admin.isSelected() ? "ADMIN" : "TEACHER";
+                  role =
+                      admin.isSelected()
+                          ? "ADMIN"
+                          : teacher.isSelected()
+                              ? "TEACHER"
+                              : student.isSelected() ? "STUDENT" : "PARENT";
               char[] secret = password.getPassword();
               if (name.isEmpty() || secret.length == 0) {
                 java.util.Arrays.fill(secret, '\0');
@@ -113,7 +124,8 @@ public final class LoginFrame extends JFrame {
                     Preferences.userNodeForPackage(LoginFrame.class)
                         .put("username", remember.isSelected() ? name : "");
                     password.setText("");
-                    new MainFrame(service).setVisible(true);
+                    if (service.user().portal()) new FamilyPortalFrame(service).setVisible(true);
+                    else new MainFrame(service).setVisible(true);
                     dispose();
                   });
             });
@@ -125,14 +137,14 @@ public final class LoginFrame extends JFrame {
         e ->
             JOptionPane.showMessageDialog(
                 this,
-                "Ask your administrator to reset your teacher password.\n"
+                "Ask your administrator to create or reset your account and student/child links.\n"
                     + "For the demonstration accounts, see README.md.\n"
                     + "Use Database Settings to connect to your school's MySQL server."));
     fields.add(help);
     form.add(fields);
     content.add(form);
     JLabel foot =
-        new JLabel("Administrator: manage school records     •     Teacher: attendance and marks");
+        new JLabel("Administrator • Teacher • Student • Parent — access is limited by role");
     foot.setFont(new Font("Segoe UI", Font.PLAIN, 12));
     content.add(foot, BorderLayout.SOUTH);
     right.add(content);

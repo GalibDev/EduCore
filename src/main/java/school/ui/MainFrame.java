@@ -15,6 +15,8 @@ public final class MainFrame extends JFrame {
 
   public MainFrame(SchoolService service) {
     super("School Management System");
+    if (!service.user().admin() && !service.user().teacher())
+      throw new SecurityException("Use the Student or Parent portal for this account.");
     this.service = service;
     setDefaultCloseOperation(EXIT_ON_CLOSE);
     setSize(1450, 900);
@@ -45,6 +47,7 @@ public final class MainFrame extends JFrame {
               "Students",
               "Teachers",
               "Classes and Subjects",
+              "Student / Parent Logins",
               "Attendance",
               "Marks and Results"
             }
@@ -77,12 +80,7 @@ public final class MainFrame extends JFrame {
             BorderFactory.createEmptyBorder(20, 25, 20, 25)));
     top.add(title);
     top.add(
-        label(
-            service.user().name()
-                + "  |  "
-                + (service.user().admin() ? "Administrator" : "Teacher"),
-            15),
-        BorderLayout.EAST);
+        label(service.user().name() + "  |  " + service.user().roleLabel(), 15), BorderLayout.EAST);
     main.add(top, BorderLayout.NORTH);
     body.setBackground(BG);
     body.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -108,6 +106,7 @@ public final class MainFrame extends JFrame {
         tabs.addTab("Teacher Assignments", new RecordsPanel(service, "assignments"));
         body.add(tabs);
       }
+      case "Student / Parent Logins" -> body.add(new PortalAccountsPanel(service));
       case "Classes and Subjects" -> {
         JTabbedPane tabs = new JTabbedPane();
         for (String t : new String[] {"classes", "sections", "subjects", "assignments"})

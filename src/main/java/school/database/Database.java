@@ -47,10 +47,17 @@ public final class Database {
             "assignments",
             "exams",
             "attendance",
-            "marks"
+            "marks",
+            "portal_accounts",
+            "parent_students"
           }) {
         try (PreparedStatement statement =
-            connection.prepareStatement("SELECT id FROM " + table + " WHERE 1=0")) {
+            connection.prepareStatement(
+                "SELECT "
+                    + (table.equals("parent_students") ? "account_id,student_id" : "id")
+                    + " FROM "
+                    + table
+                    + " WHERE 1=0")) {
           statement.executeQuery().close();
         }
       }
