@@ -274,3 +274,4 @@ Attendance, marks বা অন্য record-এ ব্যবহৃত record de
 - [Windows-এ install](docs/01-install.md)
 - [XAMPP দিয়ে local database](docs/02-xampp.md)
 - [Database connection](docs/03-connection.md)
+- [Administrator-এর প্রথম কাজ](docs/04-admin.md)
