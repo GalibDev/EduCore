@@ -276,3 +276,4 @@ Attendance, marks বা অন্য record-এ ব্যবহৃত record de
 - [Database connection](docs/03-connection.md)
 - [Administrator-এর প্রথম কাজ](docs/04-admin.md)
 - [Attendance save ও যাচাই](docs/05-attendance.md)
+- [Marks ও ফলাফল](docs/06-results.md)
