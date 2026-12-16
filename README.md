@@ -278,3 +278,4 @@ Attendance, marks বা অন্য record-এ ব্যবহৃত record de
 - [Attendance save ও যাচাই](docs/05-attendance.md)
 - [Marks ও ফলাফল](docs/06-results.md)
 - [Student ও Parent account](docs/07-student-parent.md)
+- [পুরোনো database upgrade](docs/08-upgrade.md)
