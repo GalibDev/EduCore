@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $projectRoot = (Get-Location).Path
-$version = '1.3.0'
+$version = '1.4.0'
 if (-not $env:JAVA_HOME) { throw 'Set JAVA_HOME to a Windows x64 JDK 21 installation.' }
 $jdk = (Resolve-Path $env:JAVA_HOME).Path
 if (-not (Test-Path "$jdk/bin/jpackage.exe")) { throw 'jpackage.exe was not found in JAVA_HOME.' }
@@ -34,6 +34,7 @@ foreach ($generated in @($stage, $images, $output)) {
 Copy-Item $jar "$stage/school-management.jar"
 Copy-Item README.md,THIRD-PARTY-NOTICES.md,VERIFICATION.md $stage
 Copy-Item docs $stage -Recurse -Force
+Copy-Item assets/educore.ico $stage
 New-Item -ItemType Directory -Path "$stage/database","$stage/config" | Out-Null
 Copy-Item database/*.sql "$stage/database"
 Copy-Item config/database.properties.example "$stage/config"
@@ -42,9 +43,9 @@ if (-not (Test-Path "$runtime/bin/java.exe")) {
     & "$jdk/bin/jlink.exe" --add-modules java.desktop,java.sql,java.naming,java.management,java.security.jgss,jdk.crypto.ec --strip-debug --no-header-files --no-man-pages --output $runtime
     if ($LASTEXITCODE -ne 0) { throw 'Runtime creation failed.' }
 }
-& "$jdk/bin/jpackage.exe" --type app-image --name EduCore --app-version $version --vendor GalibDev --description 'School Management System' --input $stage --main-jar school-management.jar --main-class school.App --runtime-image $runtime --java-options '-Dschool.installed=true' --dest $images
+& "$jdk/bin/jpackage.exe" --type app-image --name EduCore --app-version $version --vendor GalibDev --description 'School Management System' --input $stage --main-jar school-management.jar --main-class school.App --runtime-image $runtime --java-options '-Dschool.installed=true' --icon assets/educore.ico --dest $images
 if ($LASTEXITCODE -ne 0) { throw 'Application image creation failed.' }
-& "$jdk/bin/jpackage.exe" --type exe --name EduCore --app-version $version --vendor GalibDev --description 'School Management System' --app-image "$images/EduCore" --dest $output --win-per-user-install --win-dir-chooser --win-shortcut --win-menu --win-menu-group EduCore --win-upgrade-uuid '3ed6c59c-1ddd-4397-a668-5e50d53f1558'
+& "$jdk/bin/jpackage.exe" --type exe --name EduCore --app-version $version --vendor GalibDev --description 'School Management System' --app-image "$images/EduCore" --dest $output --icon assets/educore.ico --win-per-user-install --win-dir-chooser --win-shortcut --win-menu --win-menu-group EduCore --win-upgrade-uuid '3ed6c59c-1ddd-4397-a668-5e50d53f1558'
 if ($LASTEXITCODE -ne 0) { throw 'Windows installer creation failed.' }
 $installer = Get-ChildItem $output -Filter *.exe | Select-Object -First 1
 if (-not $installer) { throw 'Installer output missing.' }

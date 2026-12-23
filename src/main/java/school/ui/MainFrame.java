@@ -38,6 +38,10 @@ public final class MainFrame extends JFrame {
             SwingConstants.CENTER);
     logo.setForeground(Color.WHITE);
     logo.setFont(new Font("Segoe UI", Font.BOLD, 22));
+    logo.setText("EduCore");
+    logo.setIcon(AppIcon.logo(82));
+    logo.setHorizontalTextPosition(SwingConstants.CENTER);
+    logo.setVerticalTextPosition(SwingConstants.BOTTOM);
     sidebar.add(logo, BorderLayout.NORTH);
     JPanel links = panel(new GridLayout(0, 1, 0, 10));
     String[] screens =
@@ -49,9 +53,12 @@ public final class MainFrame extends JFrame {
               "Classes and Subjects",
               "Student / Parent Logins",
               "Attendance",
-              "Marks and Results"
+              "Marks and Results",
+              "Library"
             }
-            : new String[] {"Dashboard", "Assigned Classes", "Attendance", "Marks and Results"};
+            : new String[] {
+              "Dashboard", "Assigned Classes", "Attendance", "Marks and Results", "Library"
+            };
     for (String screen : screens) {
       JButton b = button(screen, () -> navigate(screen));
       b.setHorizontalAlignment(SwingConstants.LEFT);
@@ -120,6 +127,7 @@ public final class MainFrame extends JFrame {
       }
       case "Attendance" -> body.add(new AttendancePanel(service));
       case "Marks and Results" -> body.add(new MarksPanel(service));
+      case "Library" -> body.add(new LibraryPanel(service));
       case "Assigned Classes" -> {
         JPanel card = card("Your assigned classes and subjects");
         var model = model("Class / Section", "Subject");

@@ -146,10 +146,10 @@ public final class DatabaseSetupDialog extends JDialog {
             String state = e.getSQLState() == null ? "" : e.getSQLState();
             if (state.startsWith("42"))
               throw new IllegalArgumentException(
-                  "School schema is missing or outdated. For an existing database, run"
-                      + " database/upgrade-1.2.0.sql as database administrator. For an empty"
-                      + " database, import schema.sql and sample-data.sql. Do not reimport sample"
-                      + " data into an existing school.",
+                  "Database schema is missing or outdated. Existing installations need"
+                      + " database/upgrade-1.4.0.sql; versions before 1.2.0 also need"
+                      + " upgrade-1.2.0.sql first. Import schema.sql and sample-data.sql only into"
+                      + " an empty database.",
                   e);
             if (state.startsWith("28"))
               throw new IllegalArgumentException(

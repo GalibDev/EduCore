@@ -40,3 +40,12 @@ See README.md for the full workflow coverage, supported grade rules, setup steps
 - বাংলা Login, English-এ ফিরে যাওয়া, administrator Dashboard ও Student Management দৃশ্যত পরীক্ষা করা হয়েছে। Nirmala UI font ব্যবহার করা হয়েছে। Stored names, IDs, class/subject names ও credentials অনুবাদ করা হয় না।
 - 1.2.0 database-এর জন্য নতুন migration প্রয়োজন নেই; তার আগের installations-এ upgrade-1.2.0.sql ব্যবহার করতে হবে।
 - XAMPP MariaDB-এর manually-created latin1 database-এ বাংলা save test একটি encoding সমস্যা ধরেছে। utf8mb4 test database-এ সব পরীক্ষা পুনরায় চালানো হয়েছে। Existing latin1 school database-এর জন্য backup-সহ administrator-run enable-bengali-text.sql যোগ করা হয়েছে। Standard create-database.sql আগেই utf8mb4 ব্যবহার করে।
+
+## Library ও supplied app icon — সংস্করণ 1.4.0
+
+- Administrator Library panel-এ catalogue CRUD/search, total/available stock, student issue, due date, loans/returns ও overdue filter যোগ হয়েছে। Teachers read-only catalogue এবং Student/Parent নিজস্ব/linked child's loan history দেখেন। Fine/payment/reservation এই basic scope-এ নেই।
+- H2, MySQL 8.4.13 ও XAMPP MariaDB 10.11.19-এ ৪৩টি test পাস (০ failure/error)। ৯টি নতুন test-এ Bengali book save/reopen, validation, availability, duplicate issue, overdue, return, FK/history retention, role/child isolation, account disable, repeatable migration এবং single-copy concurrent issue পরীক্ষা হয়েছে।
+- Per-book transaction locks stock edit, issue ও return serialize করে। একই student-এর unreturned duplicate এবং একই loan-এর duplicate return বন্ধ। পুরোনো attendance, marks বা accounts না মুছে upgrade-1.4.0.sql পুনরায় চালানো পরীক্ষা হয়েছে।
+- User-supplied icon artwork অপরিবর্তিত copy থেকে 16/24/32/48/64/128/256-pixel ICO ও 256-pixel PNG তৈরি হয়েছে। Test প্রতিটি ICO frame decode করেছে এবং JAR resource যাচাই করেছে। Source artwork assets/educore-source.png ও converter scripts/PrepareIcon.java রাখা আছে।
+- বাংলা Library catalogue, stock ও book issue dialog এবং নতুন window/sidebar icon দৃশ্যত পরীক্ষা হয়েছে। Visual QA কেবল disposable preview database ব্যবহার করেছে।
+- Final 1.4.0 Windows installer সফলভাবে install হয়েছে (exit 0), installed JAR hash build-এর সঙ্গে মিলেছে এবং existing per-user connection settings অপরিবর্তিত আছে। Installed bundled runtime-এ LibraryRuntimeSmoke save/reopen, issue/return, stock, student isolation ও icon resource পরীক্ষা পাস করেছে। Desktop shortcut উপস্থিত।

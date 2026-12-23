@@ -4,6 +4,34 @@ Java Swing দিয়ে তৈরি একটি স্কুল ম্যা�
 
 অ্যাপে চারটি role রয়েছে: **Administrator**, **Teacher**, **Student** ও **Parent**। ছয়টি দেওয়া mockup অনুসারে navy sidebar, teal button, হালকা banner ও টেবিল তৈরি করা হয়েছে। আলাদা proposal file পাওয়া যায়নি; লিখিত চাহিদা ও ছয়টি ছবির ভিত্তিতে কাজ করা হয়েছে।
 
+## Library ও নতুন app icon — সংস্করণ 1.4.0
+
+এই version-এ নতুন Library panel এবং ব্যবহারকারীর দেওয়া EduCore artwork-ভিত্তিক app/EXE/shortcut icon আছে। Library-ও বাংলা/English দুই ভাষায় ব্যবহার করা যায়। Windows পুরোনো icon cache করলে shortcut থেকে অ্যাপ বন্ধ করে আবার খুলুন; দরকার হলে পুরোনো pinned shortcut unpin করে নতুন Start Menu shortcut pin করুন। Database-এ এর কোনো প্রভাব নেই।
+
+**আগের ব্যবহারকারী:** database backup নিয়ে অ্যাপ বন্ধ করুন, `EduCore-Setup-1.4.0.exe` install করুন। MySQL/XAMPP-এ database administrator হিসেবে `school_management` নির্বাচন করে নতুন install folder-এর `app/database/upgrade-1.4.0.sql` একবার চালান। উদাহরণের path নিজের আসল install folder অনুযায়ী বদলাবেন:
+
+```sql
+USE school_management;
+SOURCE C:/Users/YourName/AppData/Local/EduCore/app/database/upgrade-1.4.0.sql;
+```
+
+এই additive script দুটি library table যোগ করে; existing school records ও পুরোনো loans মুছে না। আবার চালানো যায়। **1.2.0-এর আগের database** হলে প্রথমে `upgrade-1.2.0.sql`, তারপর `upgrade-1.4.0.sql` চালান। পুরোনো database-এ `schema.sql`/`sample-data.sql` পুনরায় import করবেন না। নতুন খালি database-এ standard scripts import করলে ৩টি demo book থাকবে; existing database upgrade-এ নিজে Add Book থেকে বই যোগ করবেন।
+
+Library ব্যবহার:
+
+1. Administrator login করে sidebar-এর **Library / লাইব্রেরি** খুলুন। **Add Book** দিয়ে অনন্য book code, বইয়ের নাম, লেখক, optional ISBN ও মোট কপি দিন। নাম/লেখক/ISBN/code দিয়ে search করা যাবে।
+2. Catalogue-এর বই নির্বাচন করে **Issue Book** চাপুন। Student ও ফেরতের শেষ তারিখ নির্বাচন করে save করুন। Issue date আজকের date; due date আজ বা পরের দিন হতে হবে। নতুন ধার দেওয়ার default due date আজ থেকে ১৪ দিন পরে।
+3. একই student-কে একই বইয়ের unreturned copy আবার দেওয়া যাবে না। Available stock শেষ হলে issue বন্ধ হবে। মোট কপি বর্তমানে ধার দেওয়া কপির নিচে নামানো যাবে না।
+4. **Loans & Returns** tab-এ student/book দিয়ে search করুন। **Overdue only** টিক দিলে শেষ তারিখ পার হওয়া unreturned books আসবে। Due date-এর দিন পর্যন্ত overdue ধরা হয় না।
+5. Loan নির্বাচন করে **Return Selected Book** চাপুন। Return সম্পন্ন হলে available copy বাড়বে; একই loan দুবার return করা যাবে না। Loan history থাকা বই delete করা যায় না।
+6. Teacher শুধু catalogue ও stock দেখবেন। Student/Parent portal-এর **Library** tab-এ শুধু নিজের/নির্বাচিত linked সন্তানের ধার ও ফেরতের তথ্য দেখাবে। Issue/return বা inventory পরিবর্তন শুধু Administrator করবেন। Fine calculation, payment, teacher borrowing বা reservation এই basic version-এ নেই।
+
+মূল দেওয়া artwork `assets/educore-source.png`-এ আছে। `scripts/PrepareIcon.java` থেকে 16, 24, 32, 48, 64, 128 ও 256 pixel-এর ICO এবং application PNG তৈরি হয়। Artwork অপরিবর্তিত থাকে; ছোট icon-এ তার লেখা কম স্পষ্ট হতে পারে। Build PC-তে assets আবার তৈরি করতে:
+
+```powershell
+java scripts/PrepareIcon.java assets/educore-source.png assets/educore.ico src/main/resources/school/ui/educore.png
+```
+
 ## বাংলা ও English — সংস্করণ 1.3.0
 
 Login screen এবং dashboard-এর **Language / ভাষা** তালিকা থেকে **বাংলা** নির্বাচন করুন। Login, database setup, navigation, record forms, attendance, marks/results ও Student/Parent portal বাংলায় ব্যবহার করা যাবে। আবার **English** বেছে নিলেই ইংরেজিতে ফিরবে। Windows user-এর ভাষার পছন্দ সংরক্ষিত থাকবে; পরেরবার অ্যাপ খুললে সেটি ব্যবহার হবে।
@@ -20,7 +48,7 @@ Login screen-এ এখন **Administrator / Teacher / Student / Parent** role �
 
 ### আগে থেকে চালু database আপডেট করা
 
-প্রথমে database backup নিন। নতুন `EduCore-Setup-1.3.0.exe` install করুন। পুরোনো database-এ **শুধু** `database/upgrade-1.2.0.sql` একবার database administrator হিসেবে চালাতে হবে। এই script কেবল দুটি নতুন table যোগ করে; আগের student, staff, attendance বা marks বদলায় না। একই script আবার চালালেও existing tables মুছে যায় না।
+প্রথমে database backup নিন। নতুন `EduCore-Setup-1.4.0.exe` install করুন। পুরোনো database-এ **শুধু** `database/upgrade-1.2.0.sql` একবার database administrator হিসেবে চালাতে হবে। এই script কেবল দুটি নতুন table যোগ করে; আগের student, staff, attendance বা marks বদলায় না। একই script আবার চালালেও existing tables মুছে যায় না।
 
 নতুন EXE install করার পরে EduCore shortcut → **Open file location → app → database** থেকে `upgrade-1.2.0.sql`-এর আসল path নিন। XAMPP Shell বা MySQL client-এ database administrator হিসেবে login করে নিচের command চালান। দ্বিতীয় command-এর example path নিজের install path দিয়ে বদলাতে হবে:
 
@@ -29,7 +57,7 @@ USE school_management;
 SOURCE C:/Users/YourName/AppData/Local/EduCore/app/database/upgrade-1.2.0.sql;
 ```
 
-পুরোনো database-এ `schema.sql` বা `sample-data.sql` আবার import করবেন না। Upgrade script কোনো demo Student/Parent account তৈরি করে না। নিচের Administrator screen দিয়ে প্রয়োজনীয় accounts তৈরি করুন। নতুন খালি database-এ `schema.sql` ও `sample-data.sql` import করলে চার role-এর demonstration accounts তৈরি হয়; মোট ১২টি table থাকবে। Staff `users` table-এ ৩টি demo account এবং আলাদা `portal_accounts` table-এ ২টি demo account থাকে।
+পুরোনো database-এ `schema.sql` বা `sample-data.sql` আবার import করবেন না। Upgrade script কোনো demo Student/Parent account তৈরি করে না। নিচের Administrator screen দিয়ে প্রয়োজনীয় accounts তৈরি করুন। নতুন খালি database-এ `schema.sql` ও `sample-data.sql` import করলে চার role-এর demonstration accounts তৈরি হয়; মোট ১৪টি table থাকবে। Staff `users` table-এ ৩টি demo account এবং আলাদা `portal_accounts` table-এ ২টি demo account থাকে।
 
 ### Administrator কীভাবে account তৈরি করবেন
 
@@ -44,7 +72,7 @@ Student ও Parent account administrator তৈরি করবেন; self-regi
 
 ## Setup.exe দিয়ে অন্য PC-তে install করা
 
-1. `EduCore-Setup-1.3.0.exe` নামিয়ে double-click করুন। Installer-এর নির্দেশনা অনুসরণ করে install করুন। এটি Windows x64-এর জন্য; Java বা Maven আলাদা install করতে হবে না।
+1. `EduCore-Setup-1.4.0.exe` নামিয়ে double-click করুন। Installer-এর নির্দেশনা অনুসরণ করে install করুন। এটি Windows x64-এর জন্য; Java বা Maven আলাদা install করতে হবে না।
 2. Desktop বা Start Menu থেকে **EduCore** খুলুন।
 3. প্রথমবার **Database Setup** খুলবে। স্কুলের MySQL server IP/hostname, port, database name, database username ও database password দিন। এগুলো application-এর admin/teacher login থেকে আলাদা।
 4. **Test Connection** চাপুন। সফল হলে **Save & Continue** চাপুন এবং নিজের নির্বাচিত role-এর account দিয়ে login করুন।
@@ -206,13 +234,13 @@ mvn clean verify
 ওপরের নির্দেশনা অনুযায়ী MySQL ও `config/database.properties` প্রস্তুত করে চালান:
 
 ```powershell
-java -jar target/school-management-1.3.0.jar
+java -jar target/school-management-1.4.0.jar
 ```
 
 এই JAR-এ FlatLaf, Connector/J ও প্রয়োজনীয় library dependencies থাকে। MySQL server ও external configuration লাগবে। Configuration অন্য জায়গায় রাখলে:
 
 ```powershell
-java -Dschool.config=C:/school/database.properties -jar target/school-management-1.3.0.jar
+java -Dschool.config=C:/school/database.properties -jar target/school-management-1.4.0.jar
 ```
 
 নতুন Windows ZIP বানানোর আগে চলমান অ্যাপ বন্ধ করুন; Windows চলমান JAR lock করে রাখতে পারে। এরপর:
@@ -241,7 +269,7 @@ scripts/              packaging ও local demo launcher
 
 ## পরীক্ষা ও যাচাই
 
-`mvn verify` H2-এর MySQL compatibility mode-এ ৩৪টি integration test চালায়। Login, hashing, SQL injection input, record save/edit/reopen/delete/search, required fields, duplicate ID/roll, teacher account/reset, assignment, attendance save/update/duplicate/summary, future date, marks range, transaction rollback, result এবং role permissions পরীক্ষা করা হয়। একই ৩৪টি test MySQL 8.4.13 ও XAMPP MariaDB 10.11.19-এও পাস করেছে। বিস্তারিত `VERIFICATION.md`-এ আছে।
+`mvn verify` H2-এর MySQL compatibility mode-এ ৪৩টি integration test চালায়। Login, hashing, SQL injection input, record save/edit/reopen/delete/search, required fields, duplicate ID/roll, teacher account/reset, assignment, attendance save/update/duplicate/summary, future date, marks range, transaction rollback, result এবং role permissions পরীক্ষা করা হয়। একই ৪৩টি test MySQL 8.4.13 ও XAMPP MariaDB 10.11.19-এও পাস করেছে। বিস্তারিত `VERIFICATION.md`-এ আছে।
 
 আলাদা **শুধু পরীক্ষার disposable MySQL database**-এও test চালানো যায়। প্রতিটি test-এর আগে এর school tables মুছে আবার তৈরি হয়। বাস্তব data থাকা database-এর URL এখানে ব্যবহার করবেন না।
 

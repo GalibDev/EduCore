@@ -49,7 +49,9 @@ public final class Database {
             "attendance",
             "marks",
             "portal_accounts",
-            "parent_students"
+            "parent_students",
+            "library_books",
+            "library_loans"
           }) {
         try (PreparedStatement statement =
             connection.prepareStatement(

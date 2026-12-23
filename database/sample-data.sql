@@ -29,3 +29,7 @@ INSERT INTO portal_accounts(id,username,password_hash,display_name,role,student_
  (1,'student','210000:LLguSwiAoXmux8C4KrsxmQ==:T3MmzCc2jTRG4yk/6zsGCynrXTTSB3ZRw6qQvXhwCTQ=','Arafat Rahman','STUDENT',1,TRUE),
  (2,'parent','210000:ERVstx1DyVMlYkHKo8KFXQ==:F57vsY6WnX4T29O/PBmc346CkACrqW4CSjMB0sDtVTI=','Demo Parent','PARENT',NULL,TRUE);
 INSERT INTO parent_students(account_id,student_id) VALUES(2,1),(2,6);
+INSERT INTO library_books(book_code,title,author,isbn,total_copies) VALUES
+ ('B001','Mathematics for Class 8','School Academic Team','',5),
+ ('B002','English Grammar','School Academic Team','',3),
+ ('B003','বাংলা সাহিত্য পরিচিতি','বিদ্যালয় পাঠাগার','',2);

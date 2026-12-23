@@ -60,7 +60,7 @@ public final class PortalService {
       throw new SecurityException("Only administrators can manage portal accounts.");
   }
 
-  private void active(Connection c) throws Exception {
+  void active(Connection c) throws Exception {
     if (user == null || !user.portal())
       throw new SecurityException("Student or Parent login required.");
     if (query(
@@ -79,7 +79,7 @@ public final class PortalService {
         : "st.id IN (SELECT student_id FROM parent_students WHERE account_id=?)";
   }
 
-  private void studentAccess(Connection c, long student) throws Exception {
+  void studentAccess(Connection c, long student) throws Exception {
     active(c);
     if (query(c, "SELECT st.id FROM students st WHERE st.id=? AND " + scope(), student, user.id())
         .isEmpty())

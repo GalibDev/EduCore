@@ -297,3 +297,60 @@ email	ইমেইল
 specialty	বিশেষত্ব
 Class Section	শ্রেণি / শাখা
 Manage assignments	শিক্ষকের দায়িত্ব পরিচালনা
+Library	লাইব্রেরি
+Browse books, check available copies and manage student borrowing.	বই খুঁজুন, উপলব্ধ কপি দেখুন এবং শিক্ষার্থীর ধার পরিচালনা করুন।
+Book Code	বইয়ের কোড
+Book Title	বইয়ের নাম
+Author	লেখক
+Total Copies	মোট কপি
+On Loan	ধার দেওয়া
+Available	উপলব্ধ
+Add Book	বই যোগ করুন
+Edit Book	বই সম্পাদনা
+Delete Book	বই মুছুন
+Issue Book	বই ধার দিন
+Return Book	বই ফেরত
+Return Selected Book	নির্বাচিত বই ফেরত নিন
+Book Catalogue	বইয়ের তালিকা
+Loans & Returns	ধার ও ফেরত
+My Library Loans	আমার ধার নেওয়া বই
+Issued Date	ধার দেওয়ার তারিখ
+Due Date	ফেরতের শেষ তারিখ
+Returned Date	ফেরতের তারিখ
+On loan	ধারে আছে
+Overdue	সময় পার হয়েছে
+Returned	ফেরত এসেছে
+Overdue only	শুধু বকেয়া
+Search by book code, title, author or ISBN…	বইয়ের কোড, নাম, লেখক বা ISBN দিয়ে খুঁজুন…
+Search by student or book…	শিক্ষার্থী বা বই দিয়ে খুঁজুন…
+Book Details	বইয়ের তথ্য
+Select Student	শিক্ষার্থী নির্বাচন
+Due Date (YYYY-MM-DD)	ফেরতের শেষ তারিখ (YYYY-MM-DD)
+Select a book from the catalogue first.	আগে তালিকা থেকে একটি বই নির্বাচন করুন।
+Select a loan first.	আগে একটি ধার নির্বাচন করুন।
+Book saved successfully.	বইয়ের তথ্য সংরক্ষিত হয়েছে।
+Book issued successfully.	বই ধার দেওয়া হয়েছে।
+Book returned successfully.	বই ফেরত নেওয়া হয়েছে।
+Book deleted.	বই মুছে ফেলা হয়েছে।
+Delete this book? Books with loan history cannot be deleted.	এই বই মুছবেন? ধার দেওয়ার ইতিহাস থাকলে মোছা যাবে না।
+Confirm that this book has been returned?	এই বই ফেরত এসেছে নিশ্চিত করছেন?
+Only administrators can manage library books and loans.	শুধু প্রশাসক লাইব্রেরির বই ও ধার পরিচালনা করতে পারবেন।
+Library access is not permitted.	লাইব্রেরি ব্যবহারের অনুমতি নেই।
+ISBN must not exceed 150 characters.	ISBN সর্বোচ্চ ১৫০ অক্ষরের হতে পারে।
+Total copies must be between 0 and 100000.	মোট কপি শূন্য থেকে ১০০০০০-এর মধ্যে হতে হবে।
+This book no longer exists. Refresh the library.	বইটির তথ্য নেই। লাইব্রেরি হালনাগাদ করুন।
+Total copies cannot be less than the copies currently on loan.	মোট কপি বর্তমানে ধার দেওয়া কপির চেয়ে কম হতে পারবে না।
+Books with loan history cannot be deleted. Keep the record for reference.	ধার দেওয়ার ইতিহাস থাকা বই মোছা যাবে না। তথ্যটি সংরক্ষণ করুন।
+Return due date cannot be before today.	ফেরতের শেষ তারিখ আজকের আগে হতে পারবে না।
+Select a valid book.	সঠিক বই নির্বাচন করুন।
+Select a valid student.	সঠিক শিক্ষার্থী নির্বাচন করুন।
+Select a valid loan.	সঠিক ধার নির্বাচন করুন।
+This student already has an unreturned copy of this book.	এই শিক্ষার্থীর কাছে বইটির একটি কপি এখনও ফেরত বাকি আছে।
+No copies are available for this book.	বইটির কোনো কপি এখন উপলব্ধ নেই।
+This book has already been returned.	এই বই আগেই ফেরত নেওয়া হয়েছে।
+Enter a valid number of copies.	কপির সংখ্যা সঠিকভাবে লিখুন।
+Add student records before issuing a book.	বই ধার দেওয়ার আগে শিক্ষার্থীর তথ্য যোগ করুন।
+Book code is required (maximum 150 characters).	বইয়ের কোড আবশ্যক (সর্বোচ্চ ১৫০ অক্ষর)।
+Book title is required (maximum 150 characters).	বইয়ের নাম আবশ্যক (সর্বোচ্চ ১৫০ অক্ষর)।
+Author is required (maximum 150 characters).	লেখকের নাম আবশ্যক (সর্বোচ্চ ১৫০ অক্ষর)।
+Database schema is missing or outdated. Existing installations need database/upgrade-1.4.0.sql; versions before 1.2.0 also need upgrade-1.2.0.sql first. Import schema.sql and sample-data.sql only into an empty database.	ডেটাবেসের টেবিল নেই অথবা পুরোনো। পুরোনো ডেটাবেসে database/upgrade-1.4.0.sql চালান; 1.2.0-এর আগের হলে প্রথমে upgrade-1.2.0.sql-ও চালাতে হবে। শুধু খালি ডেটাবেসে schema.sql ও sample-data.sql দিন।

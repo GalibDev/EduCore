@@ -519,4 +519,8 @@ public final class SchoolService {
   public PortalService portal() {
     return new PortalService(dao, user);
   }
+
+  public LibraryService library() {
+    return new LibraryService(dao, user);
+  }
 }

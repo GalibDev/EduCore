@@ -68,6 +68,8 @@ public final class I18n {
     if (source == null || !bengali()) return source;
     String exact = BN.get(source);
     if (exact != null) return exact;
+    if (source.startsWith("Books: "))
+      return source.replace("Books: ", "বই: ").replace(" | Available copies: ", " | উপলব্ধ কপি: ");
     if (source.startsWith("<html>Present:")
         || source.startsWith("<html>Total Students:")
         || source.startsWith("Recorded: ")
@@ -164,6 +166,7 @@ public final class I18n {
   }
 
   public static void bindWindow(Window window) {
+    AppIcon.install(window);
     WINDOWS.add(window);
     apply(window);
   }

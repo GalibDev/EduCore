@@ -48,6 +48,8 @@ public class WorkflowTest {
         var s = c.createStatement()) {
       for (String table :
           List.of(
+              "library_loans",
+              "library_books",
               "parent_students",
               "portal_accounts",
               "marks",

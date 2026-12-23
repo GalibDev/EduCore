@@ -134,9 +134,10 @@ public final class Theme {
               ? "This change conflicts with existing records. Use a unique identifier, roll,"
                   + " username or assignment. Referenced records cannot be deleted."
               : state.startsWith("42")
-                  ? "Database schema is missing or outdated. For an existing school, ask the"
-                      + " database administrator to run database/upgrade-1.2.0.sql. For an empty"
-                      + " database, import schema.sql and sample-data.sql."
+                  ? "Database schema is missing or outdated. Existing installations need"
+                      + " database/upgrade-1.4.0.sql; versions before 1.2.0 also need"
+                      + " upgrade-1.2.0.sql first. Import schema.sql and sample-data.sql only"
+                      + " into an empty database."
                   : state.startsWith("08")
                       ? "Cannot connect to MySQL. Check the server, database configuration and"
                           + " credentials."

@@ -30,7 +30,7 @@ public final class LoginFrame extends JFrame {
     heading.setFont(new Font("Segoe UI", Font.BOLD, 30));
     heading.setForeground(Color.WHITE);
     art.add(heading, BorderLayout.NORTH);
-    art.add(new SchoolArt());
+    art.add(new JLabel(AppIcon.logo(300)));
     JLabel motto = new JLabel("Manage  ·  Teach  ·  Learn  ·  Grow", SwingConstants.CENTER);
     motto.setForeground(Color.WHITE);
     motto.setFont(new Font("Segoe UI", Font.PLAIN, 18));

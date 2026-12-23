@@ -20,6 +20,8 @@ public final class FamilyPortalFrame extends JFrame {
       resultSummary = label("", 18);
   private final DefaultTableModel history = model("Date", "Status"),
       marks = model("Subject", "Marks", "Maximum", "Result");
+  private final DefaultTableModel loans =
+      model("Book Code", "Book Title", "Issued Date", "Due Date", "Returned Date", "Status");
   private List<Map<String, Object>> profiles = List.of();
   private boolean loading = true;
   private long generation;
@@ -48,6 +50,9 @@ public final class FamilyPortalFrame extends JFrame {
             SwingConstants.CENTER);
     logo.setForeground(Color.WHITE);
     logo.setFont(new Font("Segoe UI", Font.BOLD, 24));
+    logo.setIcon(AppIcon.logo(82));
+    logo.setHorizontalTextPosition(SwingConstants.CENTER);
+    logo.setVerticalTextPosition(SwingConstants.BOTTOM);
     sidebar.add(logo, BorderLayout.NORTH);
     JLabel readonly =
         new JLabel(
@@ -98,6 +103,9 @@ public final class FamilyPortalFrame extends JFrame {
     results.add(new JScrollPane(table(marks)));
     results.add(resultSummary, BorderLayout.SOUTH);
     tabs.addTab("Marks & Results", results);
+    JPanel library = card("My Library Loans");
+    library.add(new JScrollPane(table(loans)));
+    tabs.addTab("Library", library);
     body.add(tabs);
     page.add(body);
     students.addActionListener(
@@ -117,6 +125,7 @@ public final class FamilyPortalFrame extends JFrame {
     long request = ++generation;
     profile.setText("Refreshing authorized student profiles…");
     history.setRowCount(0);
+    loans.setRowCount(0);
     marks.setRowCount(0);
     attendanceSummary.setText("");
     resultSummary.setText("");
@@ -152,6 +161,7 @@ public final class FamilyPortalFrame extends JFrame {
     long request = ++generation;
     Choice student = (Choice) students.getSelectedItem(), exam = (Choice) exams.getSelectedItem();
     history.setRowCount(0);
+    loans.setRowCount(0);
     marks.setRowCount(0);
     attendanceSummary.setText("");
     resultSummary.setText("");
@@ -179,10 +189,23 @@ public final class FamilyPortalFrame extends JFrame {
             new Object[] {
               portal.attendance(student.id()),
               exam == null ? List.of() : portal.marks(student.id(), exam.id()),
-              exam == null ? Map.of() : portal.result(student.id(), exam.id())
+              exam == null ? Map.of() : portal.result(student.id(), exam.id()),
+              service.library().studentLoans(student.id())
             },
         data -> {
           if (request != generation) return;
+          @SuppressWarnings("unchecked")
+          var borrowed = (List<Map<String, Object>>) data[3];
+          for (var loan : borrowed)
+            loans.addRow(
+                new Object[] {
+                  loan.get("book_code"),
+                  loan.get("title"),
+                  loan.get("issued_date"),
+                  loan.get("due_date"),
+                  loan.get("returned_date"),
+                  loan.get("status")
+                });
           @SuppressWarnings("unchecked")
           var days = (List<Map<String, Object>>) data[0];
           int present = 0;
