@@ -83,6 +83,7 @@ public final class FamilyPortalFrame extends JFrame {
             new JLabel("Examination"),
             exams,
             button("Refresh", this::refresh)));
+    top.add(I18n.selector(), BorderLayout.EAST);
     page.add(top, BorderLayout.NORTH);
     JPanel body = panel(new BorderLayout(0, 15));
     JPanel info = card("Student Profile");
@@ -108,6 +109,8 @@ public final class FamilyPortalFrame extends JFrame {
           if (!loading) loadSelected();
         });
     refresh();
+    I18n.literal(profile);
+    I18n.bindWindow(this);
   }
 
   private void refresh() {

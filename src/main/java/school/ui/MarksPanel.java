@@ -140,7 +140,9 @@ public final class MarksPanel extends JPanel {
         Object value = marksModel.getValueAt(i, 2);
         if (value == null || value.toString().isBlank())
           throw new IllegalArgumentException("Enter marks for every student.");
-        entries.put(SchoolService.number(rows.get(i), "id"), Double.parseDouble(value.toString()));
+        entries.put(
+            SchoolService.number(rows.get(i), "id"),
+            Double.parseDouble(I18n.asciiDigits(value.toString())));
       }
       long s = loadedSection, sub = loadedSubject, exam = loadedExam;
       work(
@@ -150,7 +152,7 @@ public final class MarksPanel extends JPanel {
             return null;
           },
           x -> {
-            JOptionPane.showMessageDialog(this, "Marks saved successfully.");
+            Dialogs.showMessageDialog(this, "Marks saved successfully.");
             load();
           });
     } catch (Exception e) {

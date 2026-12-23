@@ -96,7 +96,7 @@ public final class AttendancePanel extends JPanel {
     Choice section = (Choice) sections.getSelectedItem();
     if (section == null) return;
     try {
-      LocalDate day = LocalDate.parse(date.getText().trim());
+      LocalDate day = LocalDate.parse(I18n.asciiDigits(date.getText().trim()));
       work(
           this,
           () -> service.roster(section.id(), day),
@@ -171,7 +171,7 @@ public final class AttendancePanel extends JPanel {
           return null;
         },
         x -> {
-          JOptionPane.showMessageDialog(this, "Attendance saved successfully.");
+          Dialogs.showMessageDialog(this, "Attendance saved successfully.");
           load();
         });
   }
@@ -199,7 +199,7 @@ public final class AttendancePanel extends JPanel {
           }
           JScrollPane scroll = new JScrollPane(table(m));
           scroll.setPreferredSize(new Dimension(780, 400));
-          JOptionPane.showMessageDialog(
+          Dialogs.showMessageDialog(
               this, scroll, "Attendance Summary • " + section, JOptionPane.PLAIN_MESSAGE);
         });
   }

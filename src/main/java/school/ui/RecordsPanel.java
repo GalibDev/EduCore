@@ -111,7 +111,7 @@ public final class RecordsPanel extends JPanel {
       edit(record);
       return;
     }
-    if (JOptionPane.showConfirmDialog(
+    if (Dialogs.showConfirmDialog(
             this,
             "Delete the selected record? Related attendance or marks prevent deletion.",
             "Confirm deletion",
@@ -124,7 +124,7 @@ public final class RecordsPanel extends JPanel {
             return null;
           },
           x -> {
-            JOptionPane.showMessageDialog(this, "Record deleted.");
+            Dialogs.showMessageDialog(this, "Record deleted.");
             reload();
           });
   }
@@ -238,7 +238,10 @@ public final class RecordsPanel extends JPanel {
                           v instanceof Choice ch
                               ? String.valueOf(ch.id())
                               : v == null ? "" : v.toString());
-                    } else values.put(f, ((JTextField) c).getText());
+                    } else {
+                      String value = ((JTextField) c).getText();
+                      values.put(f, f.equals("admission_date") ? I18n.asciiDigits(value) : value);
+                    }
                   });
               Long id = record == null ? null : SchoolService.number(record, "id");
               work(
@@ -249,12 +252,13 @@ public final class RecordsPanel extends JPanel {
                   },
                   x -> {
                     dialog.dispose();
-                    JOptionPane.showMessageDialog(this, "Record saved successfully.");
+                    Dialogs.showMessageDialog(this, "Record saved successfully.");
                     reload();
                   });
             });
     card.add(row(save, button("Cancel", dialog::dispose)), BorderLayout.SOUTH);
     dialog.getRootPane().setDefaultButton(save);
+    I18n.bindWindow(dialog);
     dialog.pack();
     dialog.setMinimumSize(new Dimension(510, dialog.getHeight()));
     dialog.setLocationRelativeTo(this);

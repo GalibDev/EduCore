@@ -61,6 +61,7 @@ public final class LoginFrame extends JFrame {
           }
         };
     fields.setOpaque(false);
+    fields.add(I18n.selector());
     fields.add(new JLabel("Choose your role and enter your credentials."));
     JToggleButton admin = new JToggleButton("Administrator", true),
         teacher = new JToggleButton("Teacher"),
@@ -135,7 +136,7 @@ public final class LoginFrame extends JFrame {
     JButton help = new JButton("Need help signing in?");
     help.addActionListener(
         e ->
-            JOptionPane.showMessageDialog(
+            Dialogs.showMessageDialog(
                 this,
                 "Ask your administrator to create or reset your account and student/child links.\n"
                     + "For the demonstration accounts, see README.md.\n"
@@ -149,5 +150,6 @@ public final class LoginFrame extends JFrame {
     content.add(foot, BorderLayout.SOUTH);
     right.add(content);
     getRootPane().setDefaultButton(sign);
+    I18n.bindWindow(this);
   }
 }

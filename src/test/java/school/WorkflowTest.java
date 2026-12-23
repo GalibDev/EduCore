@@ -17,6 +17,18 @@ public class WorkflowTest {
   private Database database;
   private SchoolService admin, teacher, other;
 
+  @Test
+  void bengaliStudentDetailsPersistAndReopen() throws Exception {
+    var values = student("BN-01");
+    values.put("name", "আরাফাত রহমান");
+    values.put("guardian_phone", "০১৭১২৩৪৫৬৭৮");
+    admin.save("students", null, values);
+    var rows = admin.records("students", "আরাফাত");
+    assertEquals(1, rows.size());
+    assertEquals("আরাফাত রহমান", rows.get(0).get("name"));
+    assertEquals("০১৭১২৩৪৫৬৭৮", rows.get(0).get("guardian_phone"));
+  }
+
   @BeforeEach
   void setup() throws Exception {
     String url =

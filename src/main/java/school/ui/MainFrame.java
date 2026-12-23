@@ -80,12 +80,16 @@ public final class MainFrame extends JFrame {
             BorderFactory.createEmptyBorder(20, 25, 20, 25)));
     top.add(title);
     top.add(
-        label(service.user().name() + "  |  " + service.user().roleLabel(), 15), BorderLayout.EAST);
+        row(
+            label(service.user().name() + "  |  " + service.user().roleLabel(), 15),
+            I18n.selector()),
+        BorderLayout.EAST);
     main.add(top, BorderLayout.NORTH);
     body.setBackground(BG);
     body.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
     main.add(body);
     navigate("Dashboard");
+    I18n.bindWindow(this);
   }
 
   private void navigate(String screen) {

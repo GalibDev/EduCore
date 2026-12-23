@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import javax.swing.*;
 import school.database.Configuration;
 import school.ui.DatabaseSetupDialog;
+import school.ui.I18n;
 import school.ui.LoginFrame;
 
 public final class App {
@@ -15,6 +16,7 @@ public final class App {
     UIManager.put("Component.arc", 12);
     UIManager.put("Button.arc", 12);
     UIManager.put("TextComponent.arc", 10);
+    I18n.setLanguage(I18n.language(), false);
     SwingUtilities.invokeLater(
         () -> {
           if (Files.isRegularFile(Configuration.path())) new LoginFrame().setVisible(true);

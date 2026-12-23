@@ -78,7 +78,7 @@ public final class PortalAccountsPanel extends JPanel {
       edit(row, row.get("role").toString());
       return;
     }
-    if (JOptionPane.showConfirmDialog(
+    if (Dialogs.showConfirmDialog(
             this,
             "Delete this login and its child links? School records will remain.",
             "Delete account",
@@ -91,7 +91,7 @@ public final class PortalAccountsPanel extends JPanel {
             return null;
           },
           ignored -> {
-            JOptionPane.showMessageDialog(this, "Account deleted.");
+            Dialogs.showMessageDialog(this, "Account deleted.");
             reload();
           });
   }
@@ -197,13 +197,13 @@ public final class PortalAccountsPanel extends JPanel {
                             },
                             ignored -> {
                               dialog.dispose();
-                              JOptionPane.showMessageDialog(
-                                  this, "Account and student links saved.");
+                              Dialogs.showMessageDialog(this, "Account and student links saved.");
                               reload();
                             });
                       }),
                   button("Cancel", dialog::dispose)),
               BorderLayout.SOUTH);
+          I18n.bindWindow(dialog);
           dialog.pack();
           dialog.setMinimumSize(new Dimension(660, dialog.getHeight()));
           dialog.setLocationRelativeTo(this);

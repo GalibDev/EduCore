@@ -1,0 +1,2 @@
+# Translation values may intentionally retain UI padding after the tab separator.
+src/main/resources/school/ui/bn.tsv text eol=lf whitespace=-blank-at-eol

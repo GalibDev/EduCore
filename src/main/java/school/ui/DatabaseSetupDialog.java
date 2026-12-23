@@ -95,6 +95,8 @@ public final class DatabaseSetupDialog extends JDialog {
         "VERIFY_IDENTITY".equals(settings.sslMode())
             ? 1
             : "DISABLED".equals(settings.sslMode()) ? 2 : 0);
+    details.add(I18n.selector());
+    I18n.bindWindow(this);
     pack();
     setMinimumSize(new Dimension(720, getHeight()));
     setLocationRelativeTo(owner);
@@ -111,7 +113,7 @@ public final class DatabaseSetupDialog extends JDialog {
       settings =
           new DatabaseSettings(
               host.getText().trim(),
-              Integer.parseInt(port.getText().trim()),
+              Integer.parseInt(I18n.asciiDigits(port.getText().trim())),
               database.getText().trim(),
               username.getText().trim(),
               new String(secret),

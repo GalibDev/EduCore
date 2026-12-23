@@ -32,3 +32,11 @@ See README.md for the full workflow coverage, supported grade rules, setup steps
 - Student portal-এর attendance ও marks/results, Parent-এর child selector এবং administrator account-management list ও Parent form দৃশ্যত পরীক্ষা করা হয়েছে। Developer preview শুধু seeded disposable database ব্যবহার করেছে; এই launchers production JAR-এ নেই।
 - বর্তমান sample-data.sql-এ Student account student / Student@123 এবং Parent account parent / Parent@123 আছে। Existing database-এর upgrade script demo login তৈরি করে না।
 - EduCore-Setup-1.2.0.exe স্থানীয় Windows host-এ install হয়েছে (exit code 0)। Installed JAR-এর hash build-এর সঙ্গে মিলে এবং আগের per-user connection settings অক্ষুণ্ণ আছে। Installed runtime দিয়ে PortalRuntimeSmoke-এ Student/Parent authentication, child links, attendance, results ও unauthorized access rejection সফল। Installed EXE-র চার-role Login screen-ও দৃশ্যত যাচাই হয়েছে।
+
+## বাংলা ভাষা — সংস্করণ 1.3.0
+
+- Language / ভাষা selector থেকে বাংলা বা English নির্বাচন করা যায়। Per-user language preference সংরক্ষিত হয়। Login, database setup, staff ও family portal, forms, dialogs, table headers, status values ও summary labels অনুবাদ হয়।
+- ৭টি localization test-এ translation catalogue, English/Bangla live switch, dynamic summaries, Bengali digits, table model অপরিবর্তিত থাকা, literal student names, canonical combo values, unsaved form text/password অক্ষুণ্ণ থাকা ও window/title translation যাচাই হয়েছে। বাংলা নাম/ফোন save/reopen করার অতিরিক্ত integration test-সহ মোট test সংখ্যা ৩৪।
+- বাংলা Login, English-এ ফিরে যাওয়া, administrator Dashboard ও Student Management দৃশ্যত পরীক্ষা করা হয়েছে। Nirmala UI font ব্যবহার করা হয়েছে। Stored names, IDs, class/subject names ও credentials অনুবাদ করা হয় না।
+- 1.2.0 database-এর জন্য নতুন migration প্রয়োজন নেই; তার আগের installations-এ upgrade-1.2.0.sql ব্যবহার করতে হবে।
+- XAMPP MariaDB-এর manually-created latin1 database-এ বাংলা save test একটি encoding সমস্যা ধরেছে। utf8mb4 test database-এ সব পরীক্ষা পুনরায় চালানো হয়েছে। Existing latin1 school database-এর জন্য backup-সহ administrator-run enable-bengali-text.sql যোগ করা হয়েছে। Standard create-database.sql আগেই utf8mb4 ব্যবহার করে।

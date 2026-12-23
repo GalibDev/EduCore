@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $projectRoot = (Get-Location).Path
-$version = '1.2.0'
+$version = '1.3.0'
 if (-not $env:JAVA_HOME) { throw 'Set JAVA_HOME to a Windows x64 JDK 21 installation.' }
 $jdk = (Resolve-Path $env:JAVA_HOME).Path
 if (-not (Test-Path "$jdk/bin/jpackage.exe")) { throw 'jpackage.exe was not found in JAVA_HOME.' }
@@ -33,6 +33,7 @@ foreach ($generated in @($stage, $images, $output)) {
 }
 Copy-Item $jar "$stage/school-management.jar"
 Copy-Item README.md,THIRD-PARTY-NOTICES.md,VERIFICATION.md $stage
+Copy-Item docs $stage -Recurse -Force
 New-Item -ItemType Directory -Path "$stage/database","$stage/config" | Out-Null
 Copy-Item database/*.sql "$stage/database"
 Copy-Item config/database.properties.example "$stage/config"

@@ -83,6 +83,10 @@ public final class Theme {
           public Component getTableCellRendererComponent(
               JTable table, Object v, boolean selected, boolean focus, int r, int c) {
             super.getTableCellRendererComponent(table, v, selected, focus, r, c);
+            if (I18n.statusColumn(
+                table.getModel().getColumnName(table.convertColumnIndexToModel(c))))
+              setText(I18n.status(v));
+            if (I18n.bengali()) setFont(new Font("Nirmala UI", Font.PLAIN, 14));
             if (!selected) setBackground(r % 2 == 0 ? Color.WHITE : new Color(241, 245, 249));
             setToolTipText(v == null ? null : v.toString());
             setBorder(new EmptyBorder(0, 10, 0, 6));
@@ -144,7 +148,7 @@ public final class Theme {
       message = "Enter a valid date in YYYY-MM-DD format.";
     if (e instanceof NumberFormatException)
       message = "Enter valid numeric marks and select all required items.";
-    JOptionPane.showMessageDialog(
+    Dialogs.showMessageDialog(
         parent,
         message == null ? "The operation could not be completed." : message,
         "Unable to complete action",

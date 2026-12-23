@@ -1,0 +1,299 @@
+# English<TAB>Bengali; application data is never translated.
+School Management System	স্কুল ম্যানেজমেন্ট সিস্টেম
+EduCore — Database Setup	EduCore — ডেটাবেস সেটআপ
+EduCore — Student Portal	EduCore — শিক্ষার্থী পোর্টাল
+EduCore — Parent Portal	EduCore — অভিভাবক পোর্টাল
+Dashboard	ড্যাশবোর্ড
+Administrator	প্রশাসক
+Teacher	শিক্ষক
+Student	শিক্ষার্থী
+Parent	অভিভাবক
+Students	শিক্ষার্থীরা
+Teachers	শিক্ষকরা
+ADMIN	প্রশাসক
+TEACHER	শিক্ষক
+STUDENT	শিক্ষার্থী
+PARENT	অভিভাবক
+Classes and Subjects	শ্রেণি ও বিষয়
+Student / Parent Logins	শিক্ষার্থী / অভিভাবক
+Student & Parent Accounts	শিক্ষার্থী ও অভিভাবকের অ্যাকাউন্ট
+Assigned Classes	দায়িত্বপ্রাপ্ত শ্রেণি
+Attendance	উপস্থিতি
+Marks and Results	নম্বর ও ফলাফল
+Marks & Results	নম্বর ও ফলাফল
+Student Management	শিক্ষার্থী ব্যবস্থাপনা
+Teacher Management	শিক্ষক ব্যবস্থাপনা
+Teacher Records	শিক্ষকদের তথ্য
+Teacher Assignments	শিক্ষকের দায়িত্ব
+Your assigned classes and subjects	আপনার দায়িত্বপ্রাপ্ত শ্রেণি ও বিষয়
+Your Teaching Assignments	আপনার পাঠদানের দায়িত্ব
+Recent Student Records	সাম্প্রতিক শিক্ষার্থীর তথ্য
+Quick Actions	দ্রুত কাজ
+Total Students	মোট শিক্ষার্থী
+Total Teachers	মোট শিক্ষক
+Total Classes	মোট শ্রেণি
+Teaching Assignments	পাঠদানের দায়িত্ব
+Your Role	আপনার ভূমিকা
+Welcome, {0}!	স্বাগতম, {0}!
+Manage, teach, learn and grow.     Today: {0}	পরিচালনা, শিক্ষা ও অগ্রগতি।     আজ: {0}
+{0}  |  Administrator	{0}  |  প্রশাসক
+{0}  |  Teacher	{0}  |  শিক্ষক
+Logout	লগআউট
+↪  Logout	↪  লগআউট
+A Complete Solution for School Administration.	স্কুল পরিচালনার একটি পূর্ণাঙ্গ সমাধান।
+Manage  ·  Teach  ·  Learn  ·  Grow	পরিচালনা  ·  শেখানো  ·  শেখা  ·  অগ্রগতি
+Sign In to Your Account	আপনার অ্যাকাউন্টে প্রবেশ করুন
+Choose your role and enter your credentials.	ভূমিকা বেছে নিয়ে লগইনের তথ্য দিন।
+Username	ইউজারনেম
+Password	পাসওয়ার্ড
+Remember username	ইউজারনেম মনে রাখুন
+Show password	পাসওয়ার্ড দেখুন
+Sign In	প্রবেশ করুন
+Database Settings	ডেটাবেস সেটিংস
+Need help signing in?	লগইনে সাহায্য দরকার?
+Administrator • Teacher • Student • Parent — access is limited by role	প্রশাসক • শিক্ষক • শিক্ষার্থী • অভিভাবক — ভূমিকা অনুযায়ী অনুমতি
+<html><center>GREEN VALLEY<br>HIGH SCHOOL</center></html>	<html><center>গ্রিন ভ্যালি<br>হাই স্কুল</center></html>
+<html><center>◆<br>School Management<br>System<br><br>________________</center></html>	<html><center>◆<br>স্কুল ম্যানেজমেন্ট<br>সিস্টেম<br><br>________________</center></html>
+Student ID	শিক্ষার্থী আইডি
+Teacher ID	শিক্ষক আইডি
+Name	নাম
+Student Name	শিক্ষার্থীর নাম
+Roll	রোল
+Class	শ্রেণি
+Class / Section	শ্রেণি / শাখা
+Class Name	শ্রেণির নাম
+Section	শাখা
+Subject	বিষয়
+Gender	লিঙ্গ
+Guardian Phone	অভিভাবকের ফোন
+Admission Date	ভর্তির তারিখ
+Specialty	বিশেষত্ব
+Phone	ফোন
+Email	ইমেইল
+Male	পুরুষ
+Female	নারী
+Other	অন্যান্য
+Search	খুঁজুন
+Add	যোগ করুন
+Edit	সম্পাদনা
+Delete	মুছুন
+Refresh	হালনাগাদ
+Save	সংরক্ষণ
+Cancel	বাতিল
+OK	ঠিক আছে
+Yes	হ্যাঁ
+No	না
+Message	বার্তা
+Search by name or identifier…	নাম বা আইডি দিয়ে খুঁজুন…
+Showing {0} records	মোট {0}টি রেকর্ড দেখানো হচ্ছে
+Add, update, search and manage school records.	স্কুলের তথ্য যোগ, সম্পাদনা, অনুসন্ধান ও পরিচালনা করুন।
+Assign Teachers to Classes	শ্রেণিতে শিক্ষক নিয়োগ
+Manage classes	শ্রেণি পরিচালনা
+Manage sections	শাখা পরিচালনা
+Manage subjects	বিষয় পরিচালনা
+Classes	শ্রেণি
+Sections	শাখা
+Subjects	বিষয়
+Assignments	শিক্ষকের দায়িত্ব
+Add students	শিক্ষার্থী যোগ করুন
+Edit students	শিক্ষার্থীর তথ্য সম্পাদনা
+Add teachers	শিক্ষক যোগ করুন
+Edit teachers	শিক্ষকের তথ্য সম্পাদনা
+Add classes	শ্রেণি যোগ করুন
+Edit classes	শ্রেণি সম্পাদনা
+Add sections	শাখা যোগ করুন
+Edit sections	শাখা সম্পাদনা
+Add subjects	বিষয় যোগ করুন
+Edit subjects	বিষয় সম্পাদনা
+Add assignments	শিক্ষক নিয়োগ করুন
+Edit assignments	শিক্ষকের দায়িত্ব সম্পাদনা
+Confirm deletion	মুছে ফেলা নিশ্চিত করুন
+Delete the selected record? Related attendance or marks prevent deletion.	নির্বাচিত তথ্য মুছবেন? সংশ্লিষ্ট উপস্থিতি বা নম্বর থাকলে মোছা যাবে না।
+Record deleted.	তথ্য মুছে ফেলা হয়েছে।
+Record saved successfully.	তথ্য সফলভাবে সংরক্ষিত হয়েছে।
+Student Attendance	শিক্ষার্থীর উপস্থিতি
+Record daily attendance for a selected class and section.	নির্বাচিত শ্রেণি ও শাখার দৈনিক উপস্থিতি লিখুন।
+Select Class	শ্রেণি নির্বাচন
+Date (YYYY-MM-DD)	তারিখ (YYYY-MM-DD)
+Load / Reset	খুলুন / পুনরায় লোড
+All-time Summary	সর্বমোট সারাংশ
+Attendance Register	উপস্থিতির খাতা
+Attendance Summary	উপস্থিতির সারাংশ
+Attendance Summary • {0}	উপস্থিতির সারাংশ • {0}
+Save Attendance	উপস্থিতি সংরক্ষণ
+Update saved attendance	সংরক্ষিত উপস্থিতি পরিবর্তন করুন
+Administrator • view only	প্রশাসক • শুধু দেখার অনুমতি
+Select a class and load attendance.	শ্রেণি বেছে উপস্থিতি খুলুন।
+Present	উপস্থিত
+Absent	অনুপস্থিত
+Not recorded	লেখা হয়নি
+Recorded Days	লেখা দিনের সংখ্যা
+Rate	হার
+Attendance saved successfully.	উপস্থিতি সফলভাবে সংরক্ষিত হয়েছে।
+Enter student marks and view class results and performance.	শিক্ষার্থীর নম্বর লিখুন এবং শ্রেণির ফলাফল দেখুন।
+Enter examination marks and view class results and performance.	পরীক্ষার নম্বর লিখুন এবং শ্রেণির ফলাফল দেখুন।
+Enter Marks	নম্বর লিখুন
+Class Result Summary	শ্রেণির ফলাফলের সারাংশ
+Examination	পরীক্ষা
+Load	খুলুন
+Save Marks	নম্বর সংরক্ষণ
+View Results	ফলাফল দেখুন
+Marks Obtained	প্রাপ্ত নম্বর
+Maximum Marks	পূর্ণমান
+Maximum	পূর্ণমান
+Total	মোট
+Result	ফলাফল
+Grade	গ্রেড
+Pass	পাস
+Fail	ফেল
+Incomplete	অসম্পূর্ণ
+Not entered	নম্বর দেওয়া হয়নি
+Load a class to view results.	ফলাফল দেখতে শ্রেণি খুলুন।
+Marks saved successfully.	নম্বর সফলভাবে সংরক্ষিত হয়েছে।
+<html>Pass requires the pass mark in every assigned subject.<br>Incomplete subjects are never counted as a pass.</html>	<html>পাস করতে প্রতিটি নির্ধারিত বিষয়ে পাস নম্বর পেতে হবে।<br>কোনো বিষয়ের নম্বর না থাকলে পাস দেখানো হয় না।</html>
+Student Dashboard	শিক্ষার্থীর ড্যাশবোর্ড
+Parent Dashboard	অভিভাবকের ড্যাশবোর্ড
+<html><center>EduCore<br><br>Student Portal</center></html>	<html><center>EduCore<br><br>শিক্ষার্থী পোর্টাল</center></html>
+<html><center>EduCore<br><br>Parent Portal</center></html>	<html><center>EduCore<br><br>অভিভাবক পোর্টাল</center></html>
+<html><center>My Profile<br><br>Attendance<br><br>Marks & Results<br><br>Read-only access</center></html>	<html><center>আমার তথ্য<br><br>উপস্থিতি<br><br>নম্বর ও ফলাফল<br><br>শুধু দেখার অনুমতি</center></html>
+Welcome, {0}. View linked student profiles, attendance and examination results.	স্বাগতম, {0}। যুক্ত শিক্ষার্থীর তথ্য, উপস্থিতি ও পরীক্ষার ফলাফল দেখুন।
+Select Child	সন্তান নির্বাচন
+Student Profile	শিক্ষার্থীর তথ্য
+Attendance History	উপস্থিতির বিবরণ
+Subject Marks and Examination Result	বিষয়ভিত্তিক নম্বর ও পরীক্ষার ফলাফল
+Date	তারিখ
+Status	অবস্থা
+Loading profile…	তথ্য আসছে…
+Refreshing authorized student profiles…	অনুমোদিত শিক্ষার্থীর তথ্য হালনাগাদ হচ্ছে…
+No linked students. Ask your school administrator to update your account.	কোনো শিক্ষার্থী যুক্ত নেই। স্কুলের প্রশাসককে অ্যাকাউন্ট হালনাগাদ করতে বলুন।
+No examination selected.	কোনো পরীক্ষা নির্বাচন করা হয়নি।
+Recorded: {0}	লেখা হয়েছে: {0}
+Create logins, reset passwords and control which children a parent can view.	লগইন তৈরি, পাসওয়ার্ড পরিবর্তন ও অভিভাবকের সন্তানের সংযোগ পরিচালনা করুন।
+Add Student Login	শিক্ষার্থীর লগইন যোগ
+Add Parent Login	অভিভাবকের লগইন যোগ
+Edit Student Login	শিক্ষার্থীর লগইন সম্পাদনা
+Edit Parent Login	অভিভাবকের লগইন সম্পাদনা
+Edit / Reset / Links	সম্পাদনা / পাসওয়ার্ড / সংযোগ
+Delete Account	অ্যাকাউন্ট মুছুন
+Save Account	অ্যাকাউন্ট সংরক্ষণ
+Account Details	অ্যাকাউন্টের তথ্য
+Display Name	প্রদর্শিত নাম
+Password * (8+ characters)	পাসওয়ার্ড * (৮ বা বেশি অক্ষর)
+New Password (blank = keep)	নতুন পাসওয়ার্ড (খালি রাখলে আগেরটি)
+Children * (Ctrl-click for multiple)	সন্তান * (একাধিক নিতে Ctrl-ক্লিক)
+Account enabled	অ্যাকাউন্ট সক্রিয়
+Enabled	সক্রিয়
+Disabled	নিষ্ক্রিয়
+Role	ভূমিকা
+Student and Parent accounts are read-only. Disable an account in Edit to revoke its access.	শিক্ষার্থী ও অভিভাবক শুধু দেখতে পারবেন। অনুমতি বন্ধ করতে সম্পাদনা থেকে অ্যাকাউন্ট নিষ্ক্রিয় করুন।
+Delete this login and its child links? School records will remain.	লগইন ও সন্তানের সংযোগ মুছবেন? স্কুলের মূল তথ্য থাকবে।
+Delete account	অ্যাকাউন্ট মুছুন
+Account deleted.	অ্যাকাউন্ট মুছে ফেলা হয়েছে।
+Account and student links saved.	অ্যাকাউন্ট ও শিক্ষার্থীর সংযোগ সংরক্ষিত হয়েছে।
+Add student records before creating a login.	লগইন তৈরির আগে শিক্ষার্থীর তথ্য যোগ করুন।
+Select an account first.	আগে একটি অ্যাকাউন্ট নির্বাচন করুন।
+Connect to Your School Database	স্কুলের ডেটাবেসে সংযোগ করুন
+Server IP / Hostname	সার্ভারের IP / নাম
+Port	পোর্ট
+Database Name	ডেটাবেসের নাম
+Database Username	ডেটাবেস ইউজারনেম
+Database Password	ডেটাবেস পাসওয়ার্ড
+Connection Security	সংযোগের নিরাপত্তা
+Encrypted (required)	এনক্রিপ্ট করা সংযোগ (আবশ্যক)
+Verify server identity	সার্ভারের পরিচয় যাচাই
+Local demo (no encryption)	লোকাল ডেমো (এনক্রিপশন ছাড়া)
+Test Connection	সংযোগ পরীক্ষা
+Save & Continue	সংরক্ষণ করে এগিয়ে যান
+Enter the MySQL connection supplied by your school administrator.	স্কুলের প্রশাসকের দেওয়া MySQL সংযোগের তথ্য দিন।
+Connecting to the school server…	স্কুলের সার্ভারে সংযোগ হচ্ছে…
+Connection failed. Check the details and try again.	সংযোগ হয়নি। তথ্য পরীক্ষা করে আবার চেষ্টা করুন।
+Connection successful — school database is ready.	সংযোগ সফল — স্কুলের ডেটাবেস প্রস্তুত।
+Existing settings could not be read. Enter the correct server details.	আগের সেটিংস পড়া যায়নি। সার্ভারের সঠিক তথ্য দিন।
+<html>Settings are saved for this Windows user.<br>File: {0}</html>	<html>এই Windows ব্যবহারকারীর জন্য সেটিংস সংরক্ষিত হবে।<br>ফাইল: {0}</html>
+<html>Use the same school server on every PC to share students, attendance and results.<br>MySQL must already be running with the supplied schema imported.<br>This setup checks the connection; it does not create or erase school data.</html>	<html>সব PC-তে একই তথ্য পেতে একই স্কুল সার্ভার ব্যবহার করুন।<br>MySQL চালু এবং ডেটাবেসের টেবিল তৈরি থাকতে হবে।<br>এখানে শুধু সংযোগ পরীক্ষা করা হয়; স্কুলের তথ্য তৈরি বা মোছা হয় না।</html>
+Unable to complete action	কাজটি সম্পন্ন হয়নি
+The operation could not be completed.	কাজটি সম্পন্ন করা যায়নি।
+Enter your username and password.	ইউজারনেম ও পাসওয়ার্ড লিখুন।
+Incorrect username, password or role.	ইউজারনেম, পাসওয়ার্ড বা ভূমিকা সঠিক নয়।
+Incorrect username, password or role, or account is disabled.	ইউজারনেম, পাসওয়ার্ড বা ভূমিকা ভুল, অথবা অ্যাকাউন্ট নিষ্ক্রিয়।
+Select a record first.	আগে একটি রেকর্ড নির্বাচন করুন।
+Enter a valid date in YYYY-MM-DD format.	YYYY-MM-DD আকারে সঠিক তারিখ লিখুন।
+Enter valid numeric marks and select all required items.	সঠিক সংখ্যায় নম্বর দিন এবং প্রয়োজনীয় সব তথ্য নির্বাচন করুন।
+Password must contain at least 8 characters.	পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।
+A new password must contain at least 8 characters.	নতুন পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।
+Enter a valid email address.	সঠিক ইমেইল ঠিকানা লিখুন।
+Choose a valid gender.	সঠিক লিঙ্গ নির্বাচন করুন।
+Attendance date cannot be in the future.	ভবিষ্যতের তারিখে উপস্থিতি নেওয়া যাবে না।
+Choose attendance for every student.	প্রতিটি শিক্ষার্থীর উপস্থিতি নির্বাচন করুন।
+Attendance already exists for this date. Reload and choose Update saved attendance.	এই তারিখের উপস্থিতি আছে। আবার খুলে সংরক্ষিত উপস্থিতি পরিবর্তনের ঘরে টিক দিন।
+The class roster changed or is empty. Reload before saving.	শ্রেণির তালিকা বদলেছে অথবা খালি। সংরক্ষণের আগে আবার খুলুন।
+Select an examination.	একটি পরীক্ষা নির্বাচন করুন।
+Select a valid examination.	সঠিক পরীক্ষা নির্বাচন করুন।
+Enter marks for every student.	প্রতিটি শিক্ষার্থীর নম্বর দিন।
+Marks must be between 0 and the maximum marks.	নম্বর শূন্য থেকে পূর্ণমানের মধ্যে হতে হবে।
+Load attendance for the selected class and date before saving.	সংরক্ষণের আগে নির্বাচিত শ্রেণি ও তারিখের উপস্থিতি খুলুন।
+Load marks for the selected class, subject and examination before saving.	সংরক্ষণের আগে শ্রেণি, বিষয় ও পরীক্ষার নম্বর খুলুন।
+Only administrators can manage school records.	শুধু প্রশাসক স্কুলের তথ্য পরিচালনা করতে পারবেন।
+Only an assigned teacher can record attendance or marks.	শুধু দায়িত্বপ্রাপ্ত শিক্ষক উপস্থিতি বা নম্বর লিখতে পারবেন।
+You are not assigned to this class or subject.	এই শ্রেণি বা বিষয়ের দায়িত্ব আপনার নেই।
+Only administrators and teachers can access class-wide school records.	শুধু প্রশাসক ও শিক্ষক পুরো শ্রেণির তথ্য দেখতে পারবেন।
+Only administrators can manage portal accounts.	শুধু প্রশাসক পোর্টালের অ্যাকাউন্ট পরিচালনা করতে পারবেন।
+Student or Parent login required.	শিক্ষার্থী অথবা অভিভাবক হিসেবে প্রবেশ করুন।
+This account has been disabled or changed. Sign in again.	অ্যাকাউন্ট নিষ্ক্রিয় অথবা পরিবর্তিত হয়েছে। আবার প্রবেশ করুন।
+You do not have access to this student's information.	এই শিক্ষার্থীর তথ্য দেখার অনুমতি আপনার নেই।
+This username is already used by a staff account.	এই ইউজারনেম কর্মীদের একটি অ্যাকাউন্টে ব্যবহৃত হচ্ছে।
+This username is already in use.	ইউজারনেমটি আগে থেকেই ব্যবহৃত হচ্ছে।
+This username is already used by a Student or Parent account.	এই ইউজারনেম শিক্ষার্থী বা অভিভাবকের অ্যাকাউন্টে ব্যবহৃত হচ্ছে।
+Select exactly one student for a Student account.	শিক্ষার্থীর অ্যাকাউন্টের জন্য একজন শিক্ষার্থী নির্বাচন করুন।
+Select at least one child for a Parent account.	অভিভাবকের অ্যাকাউন্টে অন্তত একজন সন্তান নির্বাচন করুন।
+A selected student no longer exists. Refresh the list.	নির্বাচিত একজন শিক্ষার্থীর তথ্য নেই। তালিকা হালনাগাদ করুন।
+Account was removed or its role does not match. Refresh the list.	অ্যাকাউন্ট নেই অথবা ভূমিকা মিলছে না। তালিকা হালনাগাদ করুন।
+Port must be a number between 1 and 65535.	পোর্ট ১ থেকে ৬৫৫৩৫-এর মধ্যে একটি সংখ্যা হতে হবে।
+Port must be between 1 and 65535.	পোর্ট ১ থেকে ৬৫৫৩৫-এর মধ্যে হতে হবে।
+Database username is required.	ডেটাবেস ইউজারনেম আবশ্যক।
+Enter a database password.	ডেটাবেস পাসওয়ার্ড দিন।
+Enter a server IP address or hostname, without http:// or a port.	http:// বা পোর্ট ছাড়া সার্ভারের IP বা নাম দিন।
+Database name may contain letters, numbers and underscores (up to 64 characters).	ডেটাবেসের নামে অক্ষর, সংখ্যা ও আন্ডারস্কোর থাকতে পারে (সর্বোচ্চ ৬৪ অক্ষর)।
+Choose a supported connection security mode.	সমর্থিত সংযোগ নিরাপত্তা নির্বাচন করুন।
+MySQL rejected the database username or password. Check the database account (this is not your app login).	MySQL ডেটাবেস ইউজারনেম বা পাসওয়ার্ড গ্রহণ করেনি। ডেটাবেস অ্যাকাউন্টের তথ্য পরীক্ষা করুন (এটি অ্যাপের লগইন নয়)।
+Connection failed. Check the server address, port, MySQL access, and selected security mode. No settings were changed.	সংযোগ ব্যর্থ। সার্ভারের ঠিকানা, পোর্ট, MySQL অনুমতি ও নিরাপত্তা পরীক্ষা করুন। সেটিংস বদলানো হয়নি।
+School schema is missing or outdated. For an existing database, run database/upgrade-1.2.0.sql as database administrator. For an empty database, import schema.sql and sample-data.sql. Do not reimport sample data into an existing school.	ডেটাবেসের টেবিল নেই অথবা পুরোনো। পুরোনো ডেটাবেসে প্রশাসক দিয়ে database/upgrade-1.2.0.sql চালান। খালি ডেটাবেসে schema.sql ও sample-data.sql চালান। পুরোনো স্কুলের ডেটাবেসে sample data আবার দেবেন না।
+Database schema is missing or outdated. For an existing school, ask the database administrator to run database/upgrade-1.2.0.sql. For an empty database, import schema.sql and sample-data.sql.	ডেটাবেসের টেবিল নেই অথবা পুরোনো। পুরোনো স্কুলে database/upgrade-1.2.0.sql চালাতে বলুন। খালি ডেটাবেসে schema.sql ও sample-data.sql দিন।
+This change conflicts with existing records. Use a unique identifier, roll, username or assignment. Referenced records cannot be deleted.	আগের তথ্যের সঙ্গে মিল পাওয়া গেছে। স্বতন্ত্র আইডি, রোল, ইউজারনেম বা শিক্ষক নিয়োগ ব্যবহার করুন। অন্য তথ্যে ব্যবহৃত রেকর্ড মোছা যাবে না।
+Cannot connect to MySQL. Check the server, database configuration and credentials.	MySQL-এ সংযোগ করা যায়নি। সার্ভার, ডেটাবেস সেটিংস ও লগইনের তথ্য পরীক্ষা করুন।
+The database could not complete this operation. Check its configuration and schema. SQL state: {0}	ডেটাবেস কাজটি শেষ করতে পারেনি। সেটিংস ও টেবিল পরীক্ষা করুন। SQL state: {0}
+Database configuration missing. Open Database Settings to connect to your school server.	ডেটাবেস সেটিংস নেই। স্কুলের সার্ভারে সংযোগ করতে ডেটাবেস সেটিংস খুলুন।
+Student/Parent accounts require the database update. Ask your administrator to run database/upgrade-1.2.0.sql once.	শিক্ষার্থী/অভিভাবক লগইনের জন্য ডেটাবেস আপডেট দরকার। প্রশাসককে database/upgrade-1.2.0.sql একবার চালাতে বলুন।
+Ask your administrator to create or reset your account and student/child links.\nFor the demonstration accounts, see README.md.\nUse Database Settings to connect to your school's MySQL server.	অ্যাকাউন্ট তৈরি, পাসওয়ার্ড পরিবর্তন বা সন্তানের সংযোগের জন্য প্রশাসককে বলুন।\nডেমো অ্যাকাউন্টের জন্য README.md দেখুন।\nস্কুলের MySQL সার্ভারে যুক্ত হতে ডেটাবেস সেটিংস ব্যবহার করুন।
+  Working…  	  কাজ চলছে…  
+Recorded	লেখা হয়েছে
+Present:	উপস্থিত:
+Absent:	অনুপস্থিত:
+Total Students:	মোট শিক্ষার্থী:
+Attendance Rate:	উপস্থিতির হার:
+Passed:	পাস:
+Failed:	ফেল:
+Incomplete:	অসম্পূর্ণ:
+Class Average:	শ্রেণির গড়:
+Total:	মোট:
+Grade:	গ্রেড:
+Recorded:	লেখা হয়েছে:
+Rate:	হার:
+student code	শিক্ষার্থী আইডি
+teacher code	শিক্ষক আইডি
+name	নাম
+roll	রোল
+guardian phone	অভিভাবকের ফোন
+gender	লিঙ্গ
+section id	শ্রেণি / শাখা
+class id	শ্রেণি
+subject id	বিষয়
+teacher id	শিক্ষক
+admission date	ভর্তির তারিখ
+username	ইউজারনেম
+password	পাসওয়ার্ড
+phone	ফোন
+email	ইমেইল
+specialty	বিশেষত্ব
+Class Section	শ্রেণি / শাখা
+Manage assignments	শিক্ষকের দায়িত্ব পরিচালনা

@@ -4,13 +4,23 @@ Java Swing দিয়ে তৈরি একটি স্কুল ম্যা�
 
 অ্যাপে চারটি role রয়েছে: **Administrator**, **Teacher**, **Student** ও **Parent**। ছয়টি দেওয়া mockup অনুসারে navy sidebar, teal button, হালকা banner ও টেবিল তৈরি করা হয়েছে। আলাদা proposal file পাওয়া যায়নি; লিখিত চাহিদা ও ছয়টি ছবির ভিত্তিতে কাজ করা হয়েছে।
 
+## বাংলা ও English — সংস্করণ 1.3.0
+
+Login screen এবং dashboard-এর **Language / ভাষা** তালিকা থেকে **বাংলা** নির্বাচন করুন। Login, database setup, navigation, record forms, attendance, marks/results ও Student/Parent portal বাংলায় ব্যবহার করা যাবে। আবার **English** বেছে নিলেই ইংরেজিতে ফিরবে। Windows user-এর ভাষার পছন্দ সংরক্ষিত থাকবে; পরেরবার অ্যাপ খুললে সেটি ব্যবহার হবে।
+
+বাংলা keyboard দিয়ে নাম ও অন্যান্য text লিখতে পারবেন। Marks, attendance date, admission date ও database port-এ বাংলা অঙ্ক দিলে অ্যাপ সেগুলো পড়তে পারবে। নাম, ID, password, class/subject-এর সংরক্ষিত নাম বা database-এর তথ্য ভাষা বদলানোর কারণে অনুবাদ বা পরিবর্তন করা হয় না। Date-এর format এখনও YYYY-MM-DD; দশমিক নম্বরে dot ব্যবহার করুন।
+
+**1.2.0 থেকে 1.3.0 update:** অ্যাপ বন্ধ করে নতুন installer চালান। নতুন কোনো SQL migration লাগবে না। **1.1.0 বা পুরোনো database** হলে নিচের নির্দেশনা অনুসারে বিদ্যমান `upgrade-1.2.0.sql` একবার চালাতে হবে। Database বা আগের তথ্য মুছবেন না।
+
+পুরোনো database হাতে তৈরি করলে encoding `latin1` হতে পারে। সেক্ষেত্রে বাংলা নাম save করতে সমস্যা হলে backup নিয়ে database administrator হিসেবে `USE school_management;` এবং নিজের install folder-এর `app/database/enable-bengali-text.sql` চালান। এটি text columns-কে utf8mb4 করে; rows মুছে না। নতুন database `create-database.sql` দিয়ে তৈরি করলে utf8mb4 থাকে। শুধু UI বাংলায় দেখানোর জন্য এই script লাগে না।
+
 ## নতুন Student ও Parent login — সংস্করণ 1.2.0
 
 Login screen-এ এখন **Administrator / Teacher / Student / Parent** role নির্বাচন করা যায়। Student নিজের profile, date-wise attendance, attendance rate, subject marks ও exam result দেখতে পারবেন। Parent **Select Child** থেকে শুধু নিজের সঙ্গে যুক্ত সন্তান নির্বাচন করে একই তথ্য দেখতে পারবেন। কোনো account অন্য ছাত্রের পুরো class roster বা ব্যক্তিগত record দেখতে বা attendance/marks পরিবর্তন করতে পারবে না।
 
 ### আগে থেকে চালু database আপডেট করা
 
-প্রথমে database backup নিন। নতুন `EduCore-Setup-1.2.0.exe` install করুন। পুরোনো database-এ **শুধু** `database/upgrade-1.2.0.sql` একবার database administrator হিসেবে চালাতে হবে। এই script কেবল দুটি নতুন table যোগ করে; আগের student, staff, attendance বা marks বদলায় না। একই script আবার চালালেও existing tables মুছে যায় না।
+প্রথমে database backup নিন। নতুন `EduCore-Setup-1.3.0.exe` install করুন। পুরোনো database-এ **শুধু** `database/upgrade-1.2.0.sql` একবার database administrator হিসেবে চালাতে হবে। এই script কেবল দুটি নতুন table যোগ করে; আগের student, staff, attendance বা marks বদলায় না। একই script আবার চালালেও existing tables মুছে যায় না।
 
 নতুন EXE install করার পরে EduCore shortcut → **Open file location → app → database** থেকে `upgrade-1.2.0.sql`-এর আসল path নিন। XAMPP Shell বা MySQL client-এ database administrator হিসেবে login করে নিচের command চালান। দ্বিতীয় command-এর example path নিজের install path দিয়ে বদলাতে হবে:
 
@@ -34,7 +44,7 @@ Student ও Parent account administrator তৈরি করবেন; self-regi
 
 ## Setup.exe দিয়ে অন্য PC-তে install করা
 
-1. `EduCore-Setup-1.2.0.exe` নামিয়ে double-click করুন। Installer-এর নির্দেশনা অনুসরণ করে install করুন। এটি Windows x64-এর জন্য; Java বা Maven আলাদা install করতে হবে না।
+1. `EduCore-Setup-1.3.0.exe` নামিয়ে double-click করুন। Installer-এর নির্দেশনা অনুসরণ করে install করুন। এটি Windows x64-এর জন্য; Java বা Maven আলাদা install করতে হবে না।
 2. Desktop বা Start Menu থেকে **EduCore** খুলুন।
 3. প্রথমবার **Database Setup** খুলবে। স্কুলের MySQL server IP/hostname, port, database name, database username ও database password দিন। এগুলো application-এর admin/teacher login থেকে আলাদা।
 4. **Test Connection** চাপুন। সফল হলে **Save & Continue** চাপুন এবং নিজের নির্বাচিত role-এর account দিয়ে login করুন।
@@ -196,13 +206,13 @@ mvn clean verify
 ওপরের নির্দেশনা অনুযায়ী MySQL ও `config/database.properties` প্রস্তুত করে চালান:
 
 ```powershell
-java -jar target/school-management-1.2.0.jar
+java -jar target/school-management-1.3.0.jar
 ```
 
 এই JAR-এ FlatLaf, Connector/J ও প্রয়োজনীয় library dependencies থাকে। MySQL server ও external configuration লাগবে। Configuration অন্য জায়গায় রাখলে:
 
 ```powershell
-java -Dschool.config=C:/school/database.properties -jar target/school-management-1.2.0.jar
+java -Dschool.config=C:/school/database.properties -jar target/school-management-1.3.0.jar
 ```
 
 নতুন Windows ZIP বানানোর আগে চলমান অ্যাপ বন্ধ করুন; Windows চলমান JAR lock করে রাখতে পারে। এরপর:
@@ -231,7 +241,7 @@ scripts/              packaging ও local demo launcher
 
 ## পরীক্ষা ও যাচাই
 
-`mvn verify` H2-এর MySQL compatibility mode-এ ২৬টি integration test চালায়। Login, hashing, SQL injection input, record save/edit/reopen/delete/search, required fields, duplicate ID/roll, teacher account/reset, assignment, attendance save/update/duplicate/summary, future date, marks range, transaction rollback, result এবং role permissions পরীক্ষা করা হয়। একই ২৬টি test MySQL 8.4.13 ও XAMPP MariaDB 10.11.19-এও পাস করেছে। বিস্তারিত `VERIFICATION.md`-এ আছে।
+`mvn verify` H2-এর MySQL compatibility mode-এ ৩৪টি integration test চালায়। Login, hashing, SQL injection input, record save/edit/reopen/delete/search, required fields, duplicate ID/roll, teacher account/reset, assignment, attendance save/update/duplicate/summary, future date, marks range, transaction rollback, result এবং role permissions পরীক্ষা করা হয়। একই ৩৪টি test MySQL 8.4.13 ও XAMPP MariaDB 10.11.19-এও পাস করেছে। বিস্তারিত `VERIFICATION.md`-এ আছে।
 
 আলাদা **শুধু পরীক্ষার disposable MySQL database**-এও test চালানো যায়। প্রতিটি test-এর আগে এর school tables মুছে আবার তৈরি হয়। বাস্তব data থাকা database-এর URL এখানে ব্যবহার করবেন না।
 
