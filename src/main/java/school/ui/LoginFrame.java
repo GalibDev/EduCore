@@ -26,7 +26,7 @@ public final class LoginFrame extends JFrame {
     art.setBorder(BorderFactory.createEmptyBorder(65, 35, 55, 35));
     JLabel heading =
         new JLabel(
-            "<html><center>GREEN VALLEY<br>HIGH SCHOOL</center></html>", SwingConstants.CENTER);
+            "<html><center>GREEN VALLEY<br>SCHOOL</center></html>", SwingConstants.CENTER);
     heading.setFont(new Font("Segoe UI", Font.BOLD, 30));
     heading.setForeground(Color.WHITE);
     art.add(heading, BorderLayout.NORTH);

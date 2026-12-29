@@ -1,3 +1,7 @@
+## সংস্করণ 1.4.1
+
+Login screen-এর স্কুলের নাম এখন Green Valley School / গ্রিন ভ্যালি স্কুল। 1.4.0 থেকে এই update-এর জন্য নতুন database migration লাগবে না।
+
 # School Management System — বাংলা নির্দেশিকা
 
 Java Swing দিয়ে তৈরি একটি স্কুল ম্যানেজমেন্ট ডেস্কটপ অ্যাপ্লিকেশন। ডেটা সংরক্ষণে MySQL, সংযোগে JDBC ও MySQL Connector/J এবং build-এর জন্য Maven ব্যবহার করা হয়েছে। কোড `ui`, `model`, `service`, `dao` ও `database` প্যাকেজে আলাদা করা আছে।
@@ -8,7 +12,7 @@ Java Swing দিয়ে তৈরি একটি স্কুল ম্যা�
 
 এই version-এ নতুন Library panel এবং ব্যবহারকারীর দেওয়া EduCore artwork-ভিত্তিক app/EXE/shortcut icon আছে। Library-ও বাংলা/English দুই ভাষায় ব্যবহার করা যায়। Windows পুরোনো icon cache করলে shortcut থেকে অ্যাপ বন্ধ করে আবার খুলুন; দরকার হলে পুরোনো pinned shortcut unpin করে নতুন Start Menu shortcut pin করুন। Database-এ এর কোনো প্রভাব নেই।
 
-**আগের ব্যবহারকারী:** database backup নিয়ে অ্যাপ বন্ধ করুন, `EduCore-Setup-1.4.0.exe` install করুন। MySQL/XAMPP-এ database administrator হিসেবে `school_management` নির্বাচন করে নতুন install folder-এর `app/database/upgrade-1.4.0.sql` একবার চালান। উদাহরণের path নিজের আসল install folder অনুযায়ী বদলাবেন:
+**আগের ব্যবহারকারী:** database backup নিয়ে অ্যাপ বন্ধ করুন, `EduCore-Setup-1.4.1.exe` install করুন। MySQL/XAMPP-এ database administrator হিসেবে `school_management` নির্বাচন করে নতুন install folder-এর `app/database/upgrade-1.4.0.sql` একবার চালান। উদাহরণের path নিজের আসল install folder অনুযায়ী বদলাবেন:
 
 ```sql
 USE school_management;
@@ -48,7 +52,7 @@ Login screen-এ এখন **Administrator / Teacher / Student / Parent** role �
 
 ### আগে থেকে চালু database আপডেট করা
 
-প্রথমে database backup নিন। নতুন `EduCore-Setup-1.4.0.exe` install করুন। পুরোনো database-এ **শুধু** `database/upgrade-1.2.0.sql` একবার database administrator হিসেবে চালাতে হবে। এই script কেবল দুটি নতুন table যোগ করে; আগের student, staff, attendance বা marks বদলায় না। একই script আবার চালালেও existing tables মুছে যায় না।
+প্রথমে database backup নিন। নতুন `EduCore-Setup-1.4.1.exe` install করুন। পুরোনো database-এ **শুধু** `database/upgrade-1.2.0.sql` একবার database administrator হিসেবে চালাতে হবে। এই script কেবল দুটি নতুন table যোগ করে; আগের student, staff, attendance বা marks বদলায় না। একই script আবার চালালেও existing tables মুছে যায় না।
 
 নতুন EXE install করার পরে EduCore shortcut → **Open file location → app → database** থেকে `upgrade-1.2.0.sql`-এর আসল path নিন। XAMPP Shell বা MySQL client-এ database administrator হিসেবে login করে নিচের command চালান। দ্বিতীয় command-এর example path নিজের install path দিয়ে বদলাতে হবে:
 
@@ -72,7 +76,7 @@ Student ও Parent account administrator তৈরি করবেন; self-regi
 
 ## Setup.exe দিয়ে অন্য PC-তে install করা
 
-1. `EduCore-Setup-1.4.0.exe` নামিয়ে double-click করুন। Installer-এর নির্দেশনা অনুসরণ করে install করুন। এটি Windows x64-এর জন্য; Java বা Maven আলাদা install করতে হবে না।
+1. `EduCore-Setup-1.4.1.exe` নামিয়ে double-click করুন। Installer-এর নির্দেশনা অনুসরণ করে install করুন। এটি Windows x64-এর জন্য; Java বা Maven আলাদা install করতে হবে না।
 2. Desktop বা Start Menu থেকে **EduCore** খুলুন।
 3. প্রথমবার **Database Setup** খুলবে। স্কুলের MySQL server IP/hostname, port, database name, database username ও database password দিন। এগুলো application-এর admin/teacher login থেকে আলাদা।
 4. **Test Connection** চাপুন। সফল হলে **Save & Continue** চাপুন এবং নিজের নির্বাচিত role-এর account দিয়ে login করুন।
@@ -234,13 +238,13 @@ mvn clean verify
 ওপরের নির্দেশনা অনুযায়ী MySQL ও `config/database.properties` প্রস্তুত করে চালান:
 
 ```powershell
-java -jar target/school-management-1.4.0.jar
+java -jar target/school-management-1.4.1.jar
 ```
 
 এই JAR-এ FlatLaf, Connector/J ও প্রয়োজনীয় library dependencies থাকে। MySQL server ও external configuration লাগবে। Configuration অন্য জায়গায় রাখলে:
 
 ```powershell
-java -Dschool.config=C:/school/database.properties -jar target/school-management-1.4.0.jar
+java -Dschool.config=C:/school/database.properties -jar target/school-management-1.4.1.jar
 ```
 
 নতুন Windows ZIP বানানোর আগে চলমান অ্যাপ বন্ধ করুন; Windows চলমান JAR lock করে রাখতে পারে। এরপর:
