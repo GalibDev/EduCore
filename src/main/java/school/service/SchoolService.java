@@ -166,6 +166,38 @@ public final class SchoolService {
     return v;
   }
 
+  /** Administrator's standard class list; repeatable and preserves all existing records. */
+  public void ensureStandardClasses() throws Exception {
+    admin();
+    dao.transaction(
+        c -> {
+          query(c, "SELECT id FROM users WHERE role='ADMIN' ORDER BY id FOR UPDATE");
+          var existing = query(c, "SELECT id,name FROM classes ORDER BY id");
+          for (int grade = 1; grade <= 10; grade++) {
+            String canonical = "Class " + grade;
+            List<Long> matches = new ArrayList<>();
+            for (var row : existing) {
+              String normalized =
+                  school.ui.I18n.asciiDigits(row.get("name").toString())
+                      .trim()
+                      .replaceAll("\\s+", "");
+              if (normalized.equalsIgnoreCase("Class" + grade)
+                  || normalized.equals(String.valueOf(grade))) matches.add(number(row, "id"));
+            }
+            if (matches.isEmpty()) {
+              update(c, "INSERT INTO classes(name) VALUES(?)", canonical);
+              matches.add(
+                  number(query(c, "SELECT id FROM classes WHERE name=?", canonical).get(0), "id"));
+            }
+            for (long classId : matches) {
+              if (query(c, "SELECT id FROM sections WHERE class_id=?", classId).isEmpty())
+                update(c, "INSERT INTO sections(class_id,name) VALUES(?,?)", classId, "A");
+            }
+          }
+          return null;
+        });
+  }
+
   public void save(String type, Long id, Map<String, String> v) throws Exception {
     admin();
     dao.transaction(

@@ -94,7 +94,10 @@ public final class RecordsPanel extends JPanel {
     String term = search.getText();
     work(
         this,
-        () -> service.records(type, term),
+        () -> {
+          if (type.equals("classes")) service.ensureStandardClasses();
+          return service.records(type, term);
+        },
         data -> {
           rows = data;
           model.setRowCount(0);

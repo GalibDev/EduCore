@@ -81,6 +81,20 @@ public class WorkflowTest {
         () -> teacher.save("classes", null, Map.of("name", "Illegal", "initial_section", "A")));
   }
 
+  @Test
+  void standardClassesAreRepeatablePreserveAliasesAndCreateMissingSections() throws Exception {
+    admin.save("classes", null, Map.of("name", "7"));
+    long alias = SchoolService.number(admin.records("classes", "7").get(0), "id");
+    admin.ensureStandardClasses();
+    admin.ensureStandardClasses();
+    assertEquals(10, admin.records("classes", "").size());
+    assertTrue(dao.query("SELECT id FROM classes WHERE name='Class 7'").isEmpty());
+    assertEquals(1, dao.query("SELECT id FROM sections WHERE class_id=?", alias).size());
+    assertEquals(8, admin.records("students", "").size());
+    assertEquals(11, admin.choices("sections").size());
+    assertThrows(SecurityException.class, () -> teacher.ensureStandardClasses());
+  }
+
   @BeforeEach
   void setup() throws Exception {
     String url =
