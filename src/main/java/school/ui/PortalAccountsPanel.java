@@ -13,12 +13,19 @@ import school.service.*;
 /** Administrator provisions accounts; users cannot self-assign a student or child. */
 public final class PortalAccountsPanel extends JPanel {
   private final PortalService portal;
-  private final DefaultTableModel model = model("Username", "Name", "Role", "Student ID", "Status");
+  private final DefaultTableModel model =
+      model("Username", "Name", "Role", "Student ID", "Status", "Children / Class / Section");
   private final JTable table = table(model);
   private List<Map<String, Object>> rows = List.of();
+  private final Long selectedStudent;
 
   public PortalAccountsPanel(SchoolService service) {
+    this(service, null);
+  }
+
+  public PortalAccountsPanel(SchoolService service, Long selectedStudent) {
     super(new BorderLayout(0, 16));
+    this.selectedStudent = selectedStudent;
     setOpaque(false);
     portal = service.portal();
     JPanel top = panel(new BorderLayout(0, 15));
@@ -51,7 +58,7 @@ public final class PortalAccountsPanel extends JPanel {
   private void reload() {
     work(
         this,
-        portal::accounts,
+        () -> portal.accountsForStudent(selectedStudent),
         data -> {
           rows = data;
           model.setRowCount(0);
@@ -62,7 +69,8 @@ public final class PortalAccountsPanel extends JPanel {
                   row.get("display_name"),
                   row.get("role"),
                   row.get("student_code"),
-                  truth(row.get("active")) ? "Enabled" : "Disabled"
+                  truth(row.get("active")) ? "Enabled" : "Disabled",
+                  row.get("children_details")
                 });
         });
   }
@@ -102,7 +110,9 @@ public final class PortalAccountsPanel extends JPanel {
         () ->
             new Object[] {
               portal.studentChoices(),
-              row == null ? Set.of() : portal.linkedStudents(SchoolService.number(row, "id"))
+              row == null
+                  ? (selectedStudent == null ? Set.of() : Set.of(selectedStudent))
+                  : portal.linkedStudents(SchoolService.number(row, "id"))
             },
         data -> {
           @SuppressWarnings("unchecked")
@@ -133,9 +143,10 @@ public final class PortalAccountsPanel extends JPanel {
           JList<Choice> children = new JList<>(students.toArray(Choice[]::new));
           children.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
           children.setVisibleRowCount(7);
-          if (row != null && role.equals("STUDENT"))
+          if (role.equals("STUDENT") && (row != null || selectedStudent != null))
             for (int i = 0; i < student.getItemCount(); i++)
-              if (student.getItemAt(i).id() == SchoolService.number(row, "student_id"))
+              if (student.getItemAt(i).id()
+                  == (row == null ? selectedStudent : SchoolService.number(row, "student_id")))
                 student.setSelectedIndex(i);
           if (role.equals("PARENT")) {
             int[] indices =

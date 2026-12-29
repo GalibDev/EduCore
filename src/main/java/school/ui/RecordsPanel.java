@@ -61,6 +61,9 @@ public final class RecordsPanel extends JPanel {
             button("Edit", () -> selected(false)),
             button("Delete", () -> selected(true)),
             button("Refresh", this::reload)));
+    if (type.equals("students")) {
+      top.add(button("Login / Parent Accounts", this::studentAccounts), BorderLayout.SOUTH);
+    }
     search.putClientProperty("JTextField.placeholderText", "Search by name or identifier…");
     search.addActionListener(e -> reload());
     add(top, BorderLayout.NORTH);
@@ -129,6 +132,24 @@ public final class RecordsPanel extends JPanel {
           });
   }
 
+  private void studentAccounts() {
+    int index = table.getSelectedRow();
+    if (index < 0) {
+      error(this, new IllegalArgumentException("Select a student first."));
+      return;
+    }
+    long id = SchoolService.number(rows.get(table.convertRowIndexToModel(index)), "id");
+    JDialog dialog =
+        new JDialog(
+            SwingUtilities.getWindowAncestor(this),
+            "Student and Parent Accounts",
+            Dialog.ModalityType.APPLICATION_MODAL);
+    dialog.setContentPane(new PortalAccountsPanel(service, id));
+    dialog.setSize(1000, 650);
+    dialog.setLocationRelativeTo(this);
+    dialog.setVisible(true);
+  }
+
   private void edit(Map<String, Object> record) {
     work(
         this,
@@ -164,7 +185,12 @@ public final class RecordsPanel extends JPanel {
                 "section_id",
                 "gender",
                 "guardian_phone",
-                "admission_date"
+                "admission_date",
+                "student_username",
+                "student_password",
+                "parent_name",
+                "parent_username",
+                "parent_password"
               };
           case "teachers" ->
               record == null
@@ -174,6 +200,8 @@ public final class RecordsPanel extends JPanel {
                   : new String[] {
                     "teacher_code", "name", "specialty", "phone", "email", "password"
                   };
+          case "classes" ->
+              record == null ? new String[] {"name", "initial_section"} : new String[] {"name"};
           case "sections" -> new String[] {"class_id", "name"};
           case "assignments" -> new String[] {"section_id", "subject_id", "teacher_id"};
           default -> new String[] {"name"};
@@ -203,9 +231,10 @@ public final class RecordsPanel extends JPanel {
         if (record != null) combo.setSelectedItem(record.get(f));
         control = combo;
       } else {
-        JTextField text = f.equals("password") ? new JPasswordField(24) : new JTextField(24);
+        JTextField text = f.endsWith("password") ? new JPasswordField(24) : new JTextField(24);
         if (record != null && record.get(f) != null) text.setText(record.get(f).toString());
         else if (f.equals("admission_date")) text.setText(LocalDate.now().toString());
+        else if (f.equals("initial_section")) text.setText("A");
         control = text;
       }
       GridBagConstraints gc = new GridBagConstraints();
@@ -214,7 +243,14 @@ public final class RecordsPanel extends JPanel {
       gc.anchor = GridBagConstraints.WEST;
       gc.insets = new Insets(7, 4, 7, 18);
       form.add(
-          new JLabel(caption(f) + (f.equals("password") && record != null ? " (optional)" : " *")),
+          new JLabel(
+              caption(f)
+                  + (f.startsWith("student_") && !f.equals("student_code")
+                          || f.startsWith("parent_")
+                          || f.equals("initial_section")
+                          || f.equals("password") && record != null
+                      ? " (optional)"
+                      : " *")),
           gc);
       gc.gridx = 1;
       gc.weightx = 1;
@@ -223,7 +259,14 @@ public final class RecordsPanel extends JPanel {
       controls.put(f, control);
       row++;
     }
-    card.add(form);
+    if (type.equals("students")) {
+      card.add(new JScrollPane(form));
+      card.add(
+          new JLabel(
+              "Optional: create new logins below. For existing accounts use Login / Parent"
+                  + " Accounts."),
+          BorderLayout.NORTH);
+    } else card.add(form);
     JButton save =
         button(
             "Save",
@@ -260,7 +303,14 @@ public final class RecordsPanel extends JPanel {
     dialog.getRootPane().setDefaultButton(save);
     I18n.bindWindow(dialog);
     dialog.pack();
-    dialog.setMinimumSize(new Dimension(510, dialog.getHeight()));
+    dialog.setMinimumSize(new Dimension(510, type.equals("students") ? 500 : dialog.getHeight()));
+    if (type.equals("students"))
+      dialog.setSize(
+          Math.max(760, dialog.getWidth()),
+          Math.min(
+              850,
+              GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds().height
+                  - 60));
     dialog.setLocationRelativeTo(this);
     dialog.setVisible(true);
   }

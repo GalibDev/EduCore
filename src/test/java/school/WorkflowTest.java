@@ -29,6 +29,58 @@ public class WorkflowTest {
     assertEquals("০১৭১২৩৪৫৬৭৮", rows.get(0).get("guardian_phone"));
   }
 
+  @Test
+  void studentAndFamilyLoginsSaveTogetherAndShowClass() throws Exception {
+    var values = student("FAMILY-01");
+    values.put("student_username", "child_new");
+    values.put("student_password", "Child@2026");
+    values.put("parent_name", "New Guardian");
+    values.put("parent_username", "guardian_new");
+    values.put("parent_password", "Guardian@2026");
+    admin.save("students", null, values);
+    var child = SchoolService.login(dao, "child_new", "Child@2026".toCharArray(), "STUDENT");
+    assertTrue(child.portal());
+    assertTrue(
+        SchoolService.login(dao, "guardian_new", "Guardian@2026".toCharArray(), "PARENT").portal());
+    long id = SchoolService.number(admin.records("students", "FAMILY-01").get(0), "id");
+    var accounts = admin.portal().accountsForStudent(id);
+    assertEquals(2, accounts.size());
+    assertTrue(
+        accounts.stream().allMatch(a -> a.get("children_details").toString().contains("Section")));
+    var parent =
+        accounts.stream().filter(a -> a.get("role").equals("PARENT")).findFirst().orElseThrow();
+    assertTrue(admin.portal().linkedStudents(SchoolService.number(parent, "id")).contains(id));
+    admin
+        .portal()
+        .saveAccount(
+            SchoolService.number(parent, "id"),
+            "PARENT",
+            "guardian_new",
+            "New Guardian",
+            "Changed@2026".toCharArray(),
+            null,
+            Set.of(id),
+            true);
+    assertTrue(
+        SchoolService.login(dao, "guardian_new", "Changed@2026".toCharArray(), "PARENT").portal());
+  }
+
+  @Test
+  void invalidInlineLoginRollsBackStudentAndClassHasInitialSection() throws Exception {
+    var values = student("ROLLBACK-LOGIN");
+    values.put("student_username", "admin");
+    values.put("student_password", "Child@2026");
+    assertThrows(IllegalArgumentException.class, () -> admin.save("students", null, values));
+    assertTrue(admin.records("students", "ROLLBACK-LOGIN").isEmpty());
+    admin.save("classes", null, Map.of("name", "Class 1", "initial_section", "A"));
+    assertTrue(
+        admin.choices("sections").stream()
+            .anyMatch(c -> c.toString().contains("Class 1 - Section A")));
+    assertThrows(
+        SecurityException.class,
+        () -> teacher.save("classes", null, Map.of("name", "Illegal", "initial_section", "A")));
+  }
+
   @BeforeEach
   void setup() throws Exception {
     String url =

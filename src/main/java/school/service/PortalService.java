@@ -180,10 +180,38 @@ public final class PortalService {
             + " p.role,p.display_name");
   }
 
+  public List<Map<String, Object>> accountsForStudent(Long student) throws Exception {
+    admin();
+    List<Map<String, Object>> result = new ArrayList<>();
+    for (var account : accounts()) {
+      long id = number(account, "id");
+      var children =
+          dao.query(
+              "SELECT st.id,CONCAT(st.student_code,' - ',st.name,' | ',cl.name,' - Section"
+                  + " ',se.name) AS label FROM students st JOIN sections se ON se.id=st.section_id"
+                  + " JOIN classes cl ON cl.id=se.class_id WHERE st.id=? OR st.id IN (SELECT"
+                  + " student_id FROM parent_students WHERE account_id=?) ORDER BY st.name",
+              account.get("student_id"),
+              id);
+      if (student != null && children.stream().noneMatch(ch -> number(ch, "id") == student))
+        continue;
+      account.put(
+          "children_details",
+          children.stream()
+              .map(ch -> ch.get("label").toString())
+              .collect(java.util.stream.Collectors.joining("; ")));
+      result.add(account);
+    }
+    return result;
+  }
+
   public List<Choice> studentChoices() throws Exception {
     admin();
     return dao
-        .query("SELECT id,CONCAT(student_code,' - ',name) AS label FROM students ORDER BY name")
+        .query(
+            "SELECT st.id,CONCAT(st.student_code,' - ',st.name,' | ',cl.name,' - Section ',se.name)"
+                + " AS label FROM students st JOIN sections se ON se.id=st.section_id JOIN classes"
+                + " cl ON cl.id=se.class_id ORDER BY st.name")
         .stream()
         .map(r -> new Choice(number(r, "id"), r.get("label").toString()))
         .toList();

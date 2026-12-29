@@ -208,6 +208,11 @@ public final class SchoolService {
                     phone,
                     date,
                     id);
+              long studentId =
+                  number(
+                      query(c, "SELECT id FROM students WHERE student_code=?", code).get(0), "id");
+              saveInlineLogin(c, v, "student", studentId, name);
+              saveInlineLogin(c, v, "parent", studentId, name);
             }
             case "teachers" -> {
               String code = required(v, "teacher_code"),
@@ -277,6 +282,15 @@ public final class SchoolService {
               String name = required(v, "name");
               if (id == null) update(c, "INSERT INTO " + type + "(name) VALUES(?)", name);
               else update(c, "UPDATE " + type + " SET name=? WHERE id=?", name, id);
+              if (type.equals("classes") && id == null) {
+                String sectionName = v.getOrDefault("initial_section", "").trim();
+                if (!sectionName.isEmpty()) {
+                  long classId =
+                      number(query(c, "SELECT id FROM classes WHERE name=?", name).get(0), "id");
+                  update(
+                      c, "INSERT INTO sections(class_id,name) VALUES(?,?)", classId, sectionName);
+                }
+              }
             }
             case "sections" -> {
               long classId = Long.parseLong(required(v, "class_id"));
@@ -309,6 +323,64 @@ public final class SchoolService {
           }
           return null;
         });
+  }
+
+  /**
+   * Optional account creation is part of the student transaction: failures roll back everything.
+   */
+  private void saveInlineLogin(
+      java.sql.Connection c,
+      Map<String, String> values,
+      String kind,
+      long studentId,
+      String studentName)
+      throws Exception {
+    String username = values.getOrDefault(kind + "_username", "").trim();
+    String password = values.getOrDefault(kind + "_password", "");
+    String display = values.getOrDefault("parent_name", "").trim();
+    if (username.isEmpty() && password.isEmpty() && (!kind.equals("parent") || display.isEmpty()))
+      return;
+    if (username.isEmpty() || username.length() > 150 || password.length() < 8)
+      throw new IllegalArgumentException(
+          kind
+              + " login needs a username (maximum 150 characters) and password of at least 8"
+              + " characters.");
+    if (kind.equals("parent") && (display.isEmpty() || display.length() > 150))
+      throw new IllegalArgumentException("Enter the parent's name (maximum 150 characters).");
+    query(c, "SELECT id FROM users WHERE role='ADMIN' ORDER BY id FOR UPDATE");
+    if (!query(c, "SELECT id FROM users WHERE username=?", username).isEmpty()
+        || !query(c, "SELECT id FROM portal_accounts WHERE username=?", username).isEmpty())
+      throw new IllegalArgumentException(
+          "This username is already in use. Use Login / Parent Accounts to edit an existing"
+              + " account.");
+    if (kind.equals("student")
+        && !query(c, "SELECT id FROM portal_accounts WHERE student_id=?", studentId).isEmpty())
+      throw new IllegalArgumentException(
+          "This student already has a login. Use Login / Parent Accounts to reset its password.");
+    char[] secret = password.toCharArray();
+    String hash;
+    try {
+      hash = Passwords.hash(secret);
+    } finally {
+      Arrays.fill(secret, '\0');
+    }
+    update(
+        c,
+        "INSERT INTO portal_accounts(username,password_hash,display_name,role,student_id,active)"
+            + " VALUES(?,?,?,?,?,?)",
+        username,
+        hash,
+        kind.equals("student") ? studentName : display,
+        kind.equals("student") ? "STUDENT" : "PARENT",
+        kind.equals("student") ? studentId : null,
+        true);
+    if (kind.equals("parent")) {
+      long account =
+          number(
+              query(c, "SELECT id FROM portal_accounts WHERE username=?", username).get(0), "id");
+      update(
+          c, "INSERT INTO parent_students(account_id,student_id) VALUES(?,?)", account, studentId);
+    }
   }
 
   public void delete(String type, long id) throws Exception {

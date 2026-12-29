@@ -354,3 +354,13 @@ Book code is required (maximum 150 characters).	বইয়ের কোড আ
 Book title is required (maximum 150 characters).	বইয়ের নাম আবশ্যক (সর্বোচ্চ ১৫০ অক্ষর)।
 Author is required (maximum 150 characters).	লেখকের নাম আবশ্যক (সর্বোচ্চ ১৫০ অক্ষর)।
 Database schema is missing or outdated. Existing installations need database/upgrade-1.4.0.sql; versions before 1.2.0 also need upgrade-1.2.0.sql first. Import schema.sql and sample-data.sql only into an empty database.	ডেটাবেসের টেবিল নেই অথবা পুরোনো। পুরোনো ডেটাবেসে database/upgrade-1.4.0.sql চালান; 1.2.0-এর আগের হলে প্রথমে upgrade-1.2.0.sql-ও চালাতে হবে। শুধু খালি ডেটাবেসে schema.sql ও sample-data.sql দিন।
+
+Login / Parent Accounts	লগইন / অভিভাবকের অ্যাকাউন্ট
+Initial Section	প্রথম শাখা
+Student Username	শিক্ষার্থীর ইউজারনেম
+Student Password	শিক্ষার্থীর পাসওয়ার্ড
+Parent Name	অভিভাবকের নাম
+Parent Username	অভিভাবকের ইউজারনেম
+Parent Password	অভিভাবকের পাসওয়ার্ড
+Children / Class / Section	সন্তান / শ্রেণি / শাখা
+Optional: create new logins below. For existing accounts use Login / Parent Accounts.	ঐচ্ছিক: নিচে নতুন লগইন তৈরি করুন। পুরোনো অ্যাকাউন্টের জন্য লগইন / অভিভাবকের অ্যাকাউন্ট খুলুন।
